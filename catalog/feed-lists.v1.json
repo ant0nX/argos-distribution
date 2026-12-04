@@ -1243,12 +1243,13 @@
       "transport": "https_csv",
       "intended_consumer": "ti_tls",
       "priority": "high",
-      "source_rights_status": "terms_review_required",
-      "adapter_status": "new_adapter_required",
+      "source_rights_status": "cc0_1_0",
+      "adapter_status": "runtime_integration_required",
       "publication_status": "discovery_only",
       "activation_eligible": false,
       "default_action": "monitor",
-      "notes": "Requires visibility of full server certificate; TLS 1.3 passive visibility is limited. No blind Block from certificate hash. Last inspected public CSV snapshot had August 2026 data; do not equate feed availability with current freshness."
+      "observed_source_last_updated": "2026-12-02T10:33:06Z",
+      "notes": "Certificate SHA-1 over full server certificate DER, not SPKI or ClientHello. Original CSV has listing date, fingerprint and reason; date is not expiry. Terms of use section 3.4 (2026-10-21) describes SSLBL datasets as CC0. Source remains discovery-only pending runtime qualification and signed admission. TLS 1.3 and QUIC certificates are not passively visible; no blind IP Block."
     },
     {
       "id": "sslbl-ja3",
