@@ -1244,12 +1244,12 @@
       "intended_consumer": "ti_tls",
       "priority": "high",
       "source_rights_status": "cc0_1_0",
-      "adapter_status": "runtime_integration_required",
+      "adapter_status": "host_runtime_qualified",
       "publication_status": "discovery_only",
       "activation_eligible": false,
       "default_action": "monitor",
       "observed_source_last_updated": "2026-12-02T10:33:06Z",
-      "notes": "Certificate SHA-1 over full server certificate DER, not SPKI or ClientHello. Original CSV has listing date, fingerprint and reason; date is not expiry. Terms of use section 3.4 (2026-10-21) describes SSLBL datasets as CC0. Source remains discovery-only pending runtime qualification and signed admission. TLS 1.3 and QUIC certificates are not passively visible; no blind IP Block."
+      "notes": "Certificate SHA-1 over full server certificate DER, not SPKI or ClientHello. Original CSV has listing date, fingerprint and reason; date is not expiry. Terms of use section 3.4 (2026-10-21) describes SSLBL datasets as CC0. Pankratis host tests cover compact CSV staging, signed fixture publication, passive scoped TLS 1.2 Block through detached NFQUEUE, and independent active probe Monitor. Source remains discovery-only pending native router qualification and production signed admission. TLS 1.3 and QUIC certificates are not passively visible; no blind IP Block."
     },
     {
       "id": "sslbl-ja3",
