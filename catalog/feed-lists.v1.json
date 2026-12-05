@@ -1266,12 +1266,12 @@
       "intended_consumer": "ti_tls",
       "priority": "high",
       "source_rights_status": "cc0_1_0",
-      "adapter_status": "host_runtime_qualified",
+      "adapter_status": "native_router_lab_qualified",
       "publication_status": "discovery_only",
       "activation_eligible": false,
       "default_action": "monitor",
       "observed_source_last_updated": "2026-12-02T10:33:06Z",
-      "notes": "Certificate SHA-1 over full server certificate DER, not SPKI or ClientHello. Original CSV has listing date, fingerprint and reason; date is not expiry. Terms of use section 3.4 (2026-10-21) describes SSLBL datasets as CC0. Pankratis host tests cover compact CSV staging, signed fixture publication, passive scoped TLS 1.2 Block through detached NFQUEUE, and independent active probe Monitor. Source remains discovery-only pending native router qualification and production signed admission. TLS 1.3 and QUIC certificates are not passively visible; no blind IP Block."
+      "notes": "Certificate SHA-1 over full server certificate DER, not SPKI or ClientHello. Original CSV has listing date, fingerprint and reason; date is not expiry. SSLBL dataset CC0 per provider terms. NWRT isolated ARM64 real-snapshot lifecycle PASS, 11413 fingerprints, refresh digest rejection, immutable generation and disable; installed r222 has certificate capability but feed_active=false. Native routed FORWARD and incremental mixed-traffic performance remain open. No automatic activation, TLS interception or blind IP Block."
     },
     {
       "id": "sslbl-ja3",
@@ -1463,7 +1463,7 @@
       "publication_status": "discovery_only",
       "activation_eligible": false,
       "default_action": "monitor",
-      "notes": "Exact URL evidence only; path may be encrypted on HTTPS. Avoid blocking whole CDN/domain from a single malicious path."
+      "notes": "Community API free under fair use, Auth-Key required; commercial needs may require paid plan. Provider offers exact URL datasets and a separate curated hostname/RPZ dataset excluding Tranco Top 1M and filtering active/recent malware. Prefer curated domain source in existing shared index where authorized; no automatic URL-to-domain projection. Exact HTTPS path unavailable without decryption; no new TLS interception. No credentials in catalog."
     },
     {
       "id": "threatfox-ioc",
@@ -1510,17 +1510,18 @@
       "label": "Verified online phishing URLs",
       "homepage": "https://phishtank.org/",
       "documentation_url": "https://phishtank.net/developer_info.php",
-      "source_endpoint": "https://data.phishtank.com/data/online-valid.json.bz2",
-      "format": "json_bz2_url",
+      "source_endpoint": "https://data.phishtank.com/data/online-valid.csv.bz2",
+      "format": "csv_bz2_url",
       "transport": "account_key_recommended",
       "intended_consumer": "web_filter_exact_url",
       "priority": "high",
-      "source_rights_status": "terms_review_required",
-      "adapter_status": "new_adapter_required",
+      "source_rights_status": "provider_data_terms_allow_commercial_use_review_redistribution",
+      "adapter_status": "dataset_evaluated_not_qualified",
       "publication_status": "discovery_only",
       "activation_eligible": false,
       "default_action": "monitor",
-      "notes": "Hourly database; registered app key and descriptive User-Agent advised; URL evidence not automatically domain-wide."
+      "notes": "Official terms allow commercial use of defined Data without charge; redistribution and current applicable terms require review. Descriptive User-Agent; register free application key for automatic refresh. One bounded manual sample via official HTTPS CDN redirect: 42168 verified-online rows, 40251 HTTPS, 1912 HTTP, 5 unsupported by evaluation; 42005 distinct URL tuples. No exact URL consumer connected; do not broaden to hostname Block. No provider data mirrored.",
+      "observed_source_last_updated": "2026-12-05T15:21:46Z"
     },
     {
       "id": "openphish-community-url",
@@ -1539,7 +1540,7 @@
       "publication_status": "discovery_only",
       "activation_eligible": false,
       "default_action": "monitor",
-      "notes": "Community feed refreshed every 12 hours, limited and subject to terms; do not use unofficial openphish.eu impostor sites."
+      "notes": "Free community text feed refreshed every 12 hours. Current terms limit free service to personal/independent/academic research not supporting organization business operations; commercial/product development and redistribution/derivatives require written consent. Metadata discovery only, no dataset downloaded for product development. No URL-to-domain Block."
     },
     {
       "id": "stevenblack-unified",
