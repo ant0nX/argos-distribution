@@ -605,6 +605,28 @@
       "provider_terms_note": "UCEPROTECT; free for low-volume private use, see provider terms.",
       "category": "Email / Spam",
       "purpose_short": "Spam provider ASNs"
+    },
+    {
+      "id": "c2intel",
+      "scope": "ip",
+      "level": "6.7",
+      "direction": "outbound",
+      "format": "plain",
+      "estimated_entries": 1024,
+      "purpose": "Verified recent C2 infrastructure; Monitor only",
+      "source_url_ipv4": "https://raw.githubusercontent.com/drb-ra/C2IntelFeeds/master/feeds/IPC2s.csv",
+      "source_url_ipv6": null,
+      "homepage": "https://github.com/drb-ra/C2IntelFeeds",
+      "provider_terms_note": "CC BY-NC-SA 4.0; C2IntelFeeds (drb-ra), data from Modat. Non-commercial only; attribution required; no commercial redistribution clearance.",
+      "category": "Botnet / C2",
+      "purpose_short": "Verified recent C2 IPs",
+      "runtime_adapter": "catalog_ip_v1",
+      "default_action": "monitor",
+      "monitor_only": true,
+      "observed_source_revision": "e48771d06c36b5972d0a82e3e7c17a45f65b801d",
+      "observed_source_last_updated": "2026-12-05T13:12:34Z",
+      "observed_entries": 113,
+      "source_rights_status": "cc_by_nc_sa_4_0_noncommercial_only"
     }
   ],
   "dns_feeds": [
@@ -1289,7 +1311,7 @@
       "publication_status": "discovery_only",
       "activation_eligible": false,
       "default_action": "monitor",
-      "notes": "Different from IP-only W011 feed: preserve port and recency; never infer whole-IP block from port-scoped evidence."
+      "notes": "Provider CSV discontinued 2025-01-03; not a usable live feed. External IP:port inputs are normalized to IP-only Monitor by Feed Manager, not endpoint enforcement."
     },
     {
       "id": "ja4db-reference",
@@ -1460,7 +1482,7 @@
       "publication_status": "discovery_only",
       "activation_eligible": false,
       "default_action": "monitor",
-      "notes": "Auth-Key required; APIs expire IOCs older than six months; commercial API may require subscription. Separate IP/domain/ip:port/hash types."
+      "notes": "Free community Auth-Key under fair use; commercial use may require subscription. IOCs older than six months expire. IP:port records project to IP-only Monitor; preserve other IOC kinds separately. No independent TI downloader."
     },
     {
       "id": "threatfox-rpz",
