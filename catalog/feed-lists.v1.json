@@ -1387,8 +1387,20 @@
       "publication_status": "discovery_only",
       "activation_eligible": false,
       "default_action": "monitor",
-      "notes": "DB-IP Lite CC BY 4.0; attribution link https://db-ip.com required where results displayed. December 2026 sample: 711243 rows, matching provider count. Provider SHA-1 54e57bdfda449e0be2dc91c3331e1a6aa6f5d7ac and MD5 both match decompressed CSV exactly; earlier apparent mismatch was caused by hashing the gzip container instead. Native compact Country/ASN layout benchmark PASS; production Feed Manager adapter and resource qualification remain open. No external API or packet-path downloader; no automatic Block.",
-      "observed_source_last_updated": "2026-12-01"
+      "notes": "DB-IP Lite CC BY 4.0; attribution link https://db-ip.com required where results displayed. December 2026 sample: 711243 rows, matching provider count. Provider SHA-1 54e57bdfda449e0be2dc91c3331e1a6aa6f5d7ac and MD5 both match decompressed CSV exactly; earlier apparent mismatch was caused by hashing the gzip container instead. Native compact Country/ASN layout benchmark PASS; production Feed Manager adapter and resource qualification remain open. No external API or packet-path downloader; no automatic Block. Exact checksum-pinned December context release metadata supplied for existing Feed Manager candidate compilation. No threat-indicator admission or activation grant.",
+      "observed_source_last_updated": "2026-12-01",
+      "context_release": {
+        "release": "2026-12",
+        "kind": "country",
+        "url": "https://download.db-ip.com/free/dbip-country-lite-2026-12.csv.gz",
+        "decoded_sha256": "e6737dffa9fa0b5586ae25ccfebfd8fcc3d81bcc85e842735d414495a1c50fa0",
+        "rows": 711243,
+        "compressed_bytes": 4507360,
+        "valid_from_unix": 1796428800,
+        "expires_at_unix": 1799107200,
+        "usage": "context_only",
+        "attribution": "IP Geolocation by DB-IP, https://db-ip.com, CC BY 4.0"
+      }
     },
     {
       "id": "dbip-lite-asn",
@@ -1407,8 +1419,20 @@
       "publication_status": "discovery_only",
       "activation_eligible": false,
       "default_action": "monitor",
-      "notes": "DB-IP Lite CC BY 4.0; attribution link https://db-ip.com required where results displayed. December 2026 sample: 489858 rows, matching provider count. Provider SHA-1 a3c2ba998d20b803bdf49303ee37f67fd4220e84 and MD5 both match decompressed CSV exactly; earlier apparent mismatch was caused by hashing the gzip container instead. Native compact Country/ASN layout benchmark PASS; production Feed Manager adapter and resource qualification remain open. No external API or packet-path downloader; no automatic Block.",
-      "observed_source_last_updated": "2026-12-01"
+      "notes": "DB-IP Lite CC BY 4.0; attribution link https://db-ip.com required where results displayed. December 2026 sample: 489858 rows, matching provider count. Provider SHA-1 a3c2ba998d20b803bdf49303ee37f67fd4220e84 and MD5 both match decompressed CSV exactly; earlier apparent mismatch was caused by hashing the gzip container instead. Native compact Country/ASN layout benchmark PASS; production Feed Manager adapter and resource qualification remain open. No external API or packet-path downloader; no automatic Block. Exact checksum-pinned December context release metadata supplied for existing Feed Manager candidate compilation. No threat-indicator admission or activation grant.",
+      "observed_source_last_updated": "2026-12-01",
+      "context_release": {
+        "release": "2026-12",
+        "kind": "asn",
+        "url": "https://download.db-ip.com/free/dbip-asn-lite-2026-12.csv.gz",
+        "decoded_sha256": "c11cbfb6425e145282381000e6800a49eacd09ea51a5db09857525c0ef8397f5",
+        "rows": 489858,
+        "compressed_bytes": 7207610,
+        "valid_from_unix": 1796428800,
+        "expires_at_unix": 1799107200,
+        "usage": "context_only",
+        "attribution": "IP Geolocation by DB-IP, https://db-ip.com, CC BY 4.0"
+      }
     },
     {
       "id": "maxmind-geolite2",
