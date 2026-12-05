@@ -2137,6 +2137,25 @@
       "activation_eligible": false,
       "default_action": "monitor",
       "notes": "Only owner-linked website tags, not IP/CDN hostnames. ODbL share-alike and produced-database conditions require legal review before redistribution/merger; local business types are weak hints for domain primary purpose."
+    },
+    {
+      "id": "malicious-ja4-research",
+      "kind": "tls_client_fingerprint",
+      "provider": "r3m0s",
+      "label": "Malicious JA4 Database (research sample)",
+      "homepage": "https://github.com/r3m0s/malicious-ja4-database",
+      "documentation_url": "https://github.com/r3m0s/malicious-ja4-database",
+      "source_endpoint": "https://raw.githubusercontent.com/r3m0s/malicious-ja4-database/main/dataset.csv",
+      "format": "research_csv_ja4",
+      "transport": "provider_download_page",
+      "intended_consumer": "ti_correlation",
+      "priority": "low",
+      "source_rights_status": "review_required",
+      "adapter_status": "research_only_not_qualified",
+      "publication_status": "discovery_only",
+      "activation_eligible": false,
+      "default_action": "monitor",
+      "notes": "Observed 29 rows, 9 distinct syntactically valid JA4 values; last dataset commit 2026-04-05. Repository AGPL-3.0, underlying third-party sample rights unverified. Small static research sample, not maintained malware reputation; no automatic ingestion, no standalone Block."
     }
   ],
   "domain_category_evidence": [
@@ -2222,7 +2241,7 @@
   "extended_registry": {
     "schema_version": 1,
     "source_candidates_mode": "discovery_only_not_downloadable",
-    "source_candidates_count": 45,
+    "source_candidates_count": 46,
     "domain_category_evidence_count": 6,
     "consumer_gate": "Existing IP/DNS feed adapters read ip_feeds/dns_feeds only; candidates are read-only information until individually adapted, licensed, tested and explicitly admitted",
     "default_policy": "never_enable_or_block_on_catalog_presence",
