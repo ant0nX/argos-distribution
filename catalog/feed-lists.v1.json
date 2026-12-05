@@ -1383,11 +1383,12 @@
       "intended_consumer": "geo_asn_policy",
       "priority": "high",
       "source_rights_status": "cc_by_4_0_attribution_review",
-      "adapter_status": "new_adapter_required",
+      "adapter_status": "lab_layout_evaluated_checksum_unresolved",
       "publication_status": "discovery_only",
       "activation_eligible": false,
       "default_action": "monitor",
-      "notes": "GeoIP is classification, not malware reputation; monthly Lite database has reduced coverage. CC BY 4.0 attribution applies."
+      "notes": "DB-IP Lite CC BY 4.0; attribution link https://db-ip.com required where results displayed. December 2026 manual sample contains 711243 rows, matching provider count; compressed SHA-1 843dfc68b88cba2fe174a8b82e91eae42b1b9864 differs from provider-published checksum. Lab layout evaluation only; resolve checksum mismatch before Feed Manager integration/activation. Country and ASN are independent contextual evidence, not malicious-IP reputation. No external API or packet-path downloader; no automatic Block.",
+      "observed_source_last_updated": "2026-12-01"
     },
     {
       "id": "dbip-lite-asn",
@@ -1402,11 +1403,12 @@
       "intended_consumer": "geo_asn_policy",
       "priority": "high",
       "source_rights_status": "cc_by_4_0_attribution_review",
-      "adapter_status": "new_adapter_required",
+      "adapter_status": "lab_layout_evaluated_checksum_unresolved",
       "publication_status": "discovery_only",
       "activation_eligible": false,
       "default_action": "monitor",
-      "notes": "ASN is contextual policy, not a malicious IP feed. Preserve origin ASN and refresh-date attribution."
+      "notes": "DB-IP Lite CC BY 4.0; attribution link https://db-ip.com required where results displayed. December 2026 manual sample contains 489858 rows, matching provider count; compressed SHA-1 39f2157eee2ccaffd08120b0fe406d3365379d61 differs from provider-published checksum. Lab layout evaluation only; resolve checksum mismatch before Feed Manager integration/activation. Country and ASN are independent contextual evidence, not malicious-IP reputation. No external API or packet-path downloader; no automatic Block.",
+      "observed_source_last_updated": "2026-12-01"
     },
     {
       "id": "maxmind-geolite2",
