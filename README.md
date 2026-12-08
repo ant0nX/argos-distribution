@@ -3,6 +3,8 @@
 Public ARGOS binary releases and metadata-only feed-source catalogs.
 
 - [Releases](https://github.com/ant0nX/argos-distribution/releases)
+- [Stable signature latest endpoint](stable/latest.json) — advanced atomically only after the versioned release assets pass remote digest and real public-download verification. Stable publication is not deployment; runtime activation additionally requires the detached Ed25519 authenticity contract.
+- [Stable distribution contract](stable/README.md) — five versioned Stable artifacts, SHA256/size/record-count metadata, compatibility semantics and signing state. Staging/Testing are never distributed.
 - [Single canonical Feed List Manager registry](catalog/feed-lists.v1.json) — 40 supported IP references, 17 published DNS references, 45 discovery-only candidates and 76 domain taxonomy options (shared ARGOS taxonomy v7, synced from argos-pankratis). The Pankratis firmware's current preinstalled UCI defaults include 13 of the published DNS feeds; registry presence alone never installs the other 4.
 - The old [extended list](catalog/extended-source-candidates.v1.json) is **deprecated** and only points to the canonical catalog; it is not a second feed registry.
 
