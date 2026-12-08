@@ -1,0 +1,223 @@
+name: Publish Stable Signature Distribution
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "stable/releases/**"
+      - "stable/publish-requests/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: argos-stable-signature-distribution
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Select exactly one Stable generation
+        id: select
+        shell: bash
+        run: |
+          set -euo pipefail
+          before="${{ github.event.before }}"
+          if [[ "$before" =~ ^0+$ ]]; then
+            files="$(git show --pretty='' --name-only "$GITHUB_SHA")"
+          else
+            files="$(git diff --name-only "$before" "$GITHUB_SHA")"
+          fi
+          mapfile -t versions < <(
+            printf '%s\n' "$files" |
+              sed -nE -e 's#^stable/releases/([^/]+)/.*#\1#p'                        -e 's#^stable/publish-requests/([^/]+)\.json$#\1#p' |
+              sort -u
+          )
+          test "${#versions[@]}" -eq 1
+          version="${versions[0]}"
+          dir="stable/releases/$version"
+          test -d "$dir"
+          test -f "$dir/stable-release-manifest.json"
+          tag="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["tag"])' "$dir/stable-release-manifest.json")"
+          test "$tag" = "stable-v$version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "dir=$dir" >> "$GITHUB_OUTPUT"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+      - name: Verify local Stable-only contract
+        run: |
+          set -euo pipefail
+          python3 scripts/verify_stable_release.py             --release-dir "${{ steps.select.outputs.dir }}" --repo "$REPO"
+
+      - name: Create or validate draft Stable release
+        id: release
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$REPO/releases?per_page=100" > /tmp/releases.json
+          id="$(python3 - <<'PY'
+          import json,os
+          rows=[r for r in json.load(open("/tmp/releases.json")) if r.get("tag_name")==os.environ["TAG"]]
+          if len(rows)>1: raise SystemExit("duplicate release tag")
+          print(rows[0]["id"] if rows else "")
+          PY
+          )"
+          if [ -z "$id" ]; then
+            body="Stable-only ARGOS signature distribution $VERSION. Qualified Stable content; runtime activation remains forbidden until the production Ed25519 publisher key is provisioned and detached signatures verify. No Staging/Testing distribution. Publication is not deployment."
+            python3 - <<'PY' > /tmp/create.json
+          import json,os
+          print(json.dumps({
+            "tag_name":os.environ["TAG"],"target_commitish":os.environ["GITHUB_SHA"],
+            "name":"ARGOS Stable Signatures "+os.environ["VERSION"],
+            "body":os.environ["BODY"],"draft":True,"prerelease":True,"make_latest":"false"}))
+          PY
+            gh api -X POST "repos/$REPO/releases"               -H "Content-Type: application/json" --input /tmp/create.json > /tmp/release.json
+            id="$(python3 -c 'import json; print(json.load(open("/tmp/release.json"))["id"])')"
+          else
+            gh api "repos/$REPO/releases/$id" > /tmp/release.json
+          fi
+          python3 - <<'PY'
+          import json,os
+          r=json.load(open("/tmp/release.json"))
+          if r["tag_name"]!=os.environ["TAG"] or not r.get("prerelease",False):
+              raise SystemExit("release contract mismatch")
+          PY
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+        env:
+          TAG: ${{ steps.select.outputs.tag }}
+          VERSION: ${{ steps.select.outputs.version }}
+          BODY: "Stable-only ARGOS signature distribution. Qualified Stable content; unsigned activation remains forbidden. No Staging/Testing distribution. No deployment."
+
+      - name: Upload immutable assets without overwrite
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir="${{ steps.select.outputs.dir }}"
+          id="${{ steps.release.outputs.id }}"
+          gh api "repos/$REPO/releases/$id" > /tmp/release-before.json
+          draft="$(python3 -c 'import json; print(str(json.load(open("/tmp/release-before.json"))["draft"]).lower())')"
+          gh api "repos/$REPO/releases/$id/assets?per_page=100" > /tmp/assets.json
+          for path in "$dir"/*; do
+            test -f "$path"
+            name="$(basename "$path")"
+            digest="sha256:$(sha256sum "$path" | awk '{print $1}')"
+            size="$(stat -c %s "$path")"
+            state="$(python3 - "$name" "$digest" "$size" <<'PY'
+          import json,sys
+          rows=json.load(open("/tmp/assets.json")); name,digest,size=sys.argv[1],sys.argv[2],int(sys.argv[3])
+          found=[a for a in rows if a["name"]==name]
+          if not found: print("missing")
+          elif len(found)!=1: print("duplicate")
+          elif found[0].get("digest")!=digest or found[0].get("size")!=size or found[0].get("state")!="uploaded": print("drift")
+          else: print("ok")
+          PY
+            )"
+            case "$state" in
+              ok) ;;
+              missing)
+                test "$draft" = true
+                url="https://uploads.github.com/repos/$REPO/releases/$id/assets?name=$(python3 -c 'import sys,urllib.parse; print(urllib.parse.quote(sys.argv[1]))' "$name")"
+                gh api -X POST "$url" -H "Content-Type: application/octet-stream" --input "$path" >/dev/null
+                ;;
+              *) echo "Refusing asset state $state for $name" >&2; exit 1 ;;
+            esac
+          done
+
+      - name: Verify complete remote asset set
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir="${{ steps.select.outputs.dir }}"
+          id="${{ steps.release.outputs.id }}"
+          gh api "repos/$REPO/releases/$id" > /tmp/release-after.json
+          python3 - "$dir" <<'PY'
+          import hashlib,json,pathlib,sys
+          root=pathlib.Path(sys.argv[1]); r=json.load(open("/tmp/release-after.json"))
+          remote={a["name"]:a for a in r["assets"]}
+          local={p.name:p for p in root.iterdir() if p.is_file()}
+          if set(remote)!=set(local): raise SystemExit(f"asset set mismatch remote={sorted(remote)} local={sorted(local)}")
+          for name,p in local.items():
+              h=hashlib.sha256(p.read_bytes()).hexdigest(); a=remote[name]
+              if a.get("digest")!="sha256:"+h or a.get("size")!=p.stat().st_size or a.get("state")!="uploaded":
+                  raise SystemExit("asset integrity mismatch: "+name)
+          PY
+
+      - name: Publish prerelease without changing GitHub latest
+        shell: bash
+        run: |
+          set -euo pipefail
+          id="${{ steps.release.outputs.id }}"
+          draft="$(python3 -c 'import json; print(str(json.load(open("/tmp/release-after.json"))["draft"]).lower())')"
+          if [ "$draft" = true ]; then
+            printf '%s\n' '{"draft":false,"prerelease":true,"make_latest":"false"}' >/tmp/publish.json
+            gh api -X PATCH "repos/$REPO/releases/$id"               -H "Content-Type: application/json" --input /tmp/publish.json > /tmp/published.json
+          fi
+
+      - name: Verify every real public download
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir="${{ steps.select.outputs.dir }}"
+          tag="${{ steps.select.outputs.tag }}"
+          mkdir -p /tmp/stable-download
+          for path in "$dir"/*; do
+            name="$(basename "$path")"
+            url="https://github.com/$REPO/releases/download/$tag/$name"
+            curl --fail --location --silent --show-error                  --retry 8 --retry-delay 2 --retry-all-errors                  "$url" -o "/tmp/stable-download/$name"
+            test "$(stat -c %s "$path")" = "$(stat -c %s "/tmp/stable-download/$name")"
+            test "$(sha256sum "$path" | awk '{print $1}')" = "$(sha256sum "/tmp/stable-download/$name" | awk '{print $1}')"
+          done
+
+      - name: Advance stable/latest.json after all publication checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir="${{ steps.select.outputs.dir }}"
+          version="${{ steps.select.outputs.version }}"
+          git fetch origin main
+          git checkout -B stable-latest-pointer origin/main
+          python3 scripts/verify_stable_release.py             --release-dir "$dir" --repo "$REPO" --write-latest stable/latest.json
+          python3 - <<'PY'
+          import json, pathlib, subprocess
+          p=pathlib.Path("stable/latest.json"); new=json.loads(p.read_text())
+          try:
+              old=json.loads(subprocess.check_output(["git","show","HEAD:stable/latest.json"],text=True))
+          except subprocess.CalledProcessError:
+              old=None
+          def vt(v): return tuple(map(int,v.split(".")))
+          if old and vt(old["version"])>vt(new["version"]):
+              raise SystemExit("refusing Stable latest rollback")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stable/latest.json
+          if git diff --cached --quiet; then
+            echo "latest already exact"
+          else
+            git commit -m "stable: advance latest to $version"
+            git push origin HEAD:main
+          fi
+
+      - name: Final public latest endpoint verification
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="${{ steps.select.outputs.version }}"
+          expected="$(sha256sum stable/latest.json | awk '{print $1}')"
+          for n in 1 2 3 4 5 6 7 8; do
+            if curl --fail --location --silent --show-error               -H 'Cache-Control: no-cache'               "https://raw.githubusercontent.com/$REPO/main/stable/latest.json" -o /tmp/latest.json &&
+              [ "$(sha256sum /tmp/latest.json | awk '{print $1}')" = "$expected" ]; then
+              break
+            fi
+            sleep "$n"
+          done
+          test "$(sha256sum /tmp/latest.json | awk '{print $1}')" = "$expected"
+          test "$(python3 -c 'import json; print(json.load(open("/tmp/latest.json"))["version"])')" = "$version"
