@@ -1,0 +1,28 @@
+{
+  "activation_eligible": false,
+  "algorithm": "Ed25519",
+  "artifact_signatures": {
+    "application-identity-map.json": null,
+    "argos-application-dns.argosig2": null,
+    "argos-domain-categories.bin": null,
+    "argos-ja4-context.argosig2": null,
+    "argos-signatures-primary.argosig2": null
+  },
+  "channel": "stable",
+  "coverage": "entire artifact byte sequence",
+  "filename_suffix": ".minisig",
+  "format": "minisign-compatible",
+  "key_id": null,
+  "key_id_required": true,
+  "mode": "detached",
+  "policy_id": "argos-artifact-authenticity-v1",
+  "private_key_in_repository_forbidden": true,
+  "provisioning_status": "PRODUCTION_KEY_NOT_YET_PROVISIONED",
+  "public_key_sha256": null,
+  "public_keys_are_pinned": true,
+  "reason": "Production Ed25519 publisher key is not yet provisioned; SHA256 provides integrity, not authenticity.",
+  "schema": "argos-stable-authenticity-v1",
+  "signature_required_for_runtime_activation": true,
+  "signed": false,
+  "version": "2026.12.09.1"
+}

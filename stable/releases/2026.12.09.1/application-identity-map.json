@@ -1,0 +1,543 @@
+{
+  "activation": "none",
+  "catalog_sha256": "e59ac37b6e9064e7f24eaf32e956f03449f562ccc324f7a921ab2f6c0951c300",
+  "channel": "stable",
+  "identity_vote": false,
+  "interpretation": "service context, not installed/running app",
+  "records": [
+    {
+      "activation": "none",
+      "application_id": "app.chatgpt",
+      "association_class": "application_endpoint",
+      "display_name": "ChatGPT",
+      "domain": "chatgpt.com",
+      "identity_scope": "observed_application_service_context",
+      "rule_version": 2,
+      "signature_id": "sig.dns_signatures.471b9d1c673602b88b1b"
+    },
+    {
+      "activation": "none",
+      "application_id": "app.claude",
+      "association_class": "application_endpoint",
+      "display_name": "Claude",
+      "domain": "claude.ai",
+      "identity_scope": "observed_application_service_context",
+      "rule_version": 1,
+      "signature_id": "sig.dns_signatures.9a899597b8e424e787b5"
+    },
+    {
+      "activation": "none",
+      "application_id": "app.crowdsec",
+      "association_class": "application_endpoint",
+      "display_name": "CrowdSec",
+      "domain": "api.crowdsec.net",
+      "identity_scope": "observed_application_service_context",
+      "rule_version": 2,
+      "signature_id": "sig.dns_signatures.ff94a7d575f70e842eb4"
+    },
+    {
+      "activation": "none",
+      "application_id": "app.crowdsec",
+      "association_class": "application_endpoint",
+      "display_name": "CrowdSec",
+      "domain": "blocklists.api.crowdsec.net",
+      "identity_scope": "observed_application_service_context",
+      "rule_version": 2,
+      "signature_id": "sig.dns_signatures.3c0cd625b4482ceacb9a"
+    },
+    {
+      "activation": "none",
+      "application_id": "app.discord",
+      "association_class": "application_endpoint",
+      "display_name": "Discord",
+      "domain": "discord.com",
+      "identity_scope": "observed_application_service_context",
+      "rule_version": 1,
+      "signature_id": "sig.dns_signatures.5955be4df392f0a6fb92"
+    },
+    {
+      "activation": "none",
+      "application_id": "app.disney-plus",
+      "association_class": "application_endpoint",
+      "display_name": "Disney+",
+      "domain": "disneyplus.com",
+      "identity_scope": "observed_application_service_context",
+      "rule_version": 1,
+      "signature_id": "sig.dns_signatures.2829ca48731ac6e03e04"
+    },
+    {
+      "activation": "none",
+      "application_id": "app.dropbox",
+      "association_class": "application_endpoint",
+      "display_name": "Dropbox",
+      "domain": "www.dropbox.com",
+      "identity_scope": "observed_application_service_context",
+      "rule_version": 1,
+      "signature_id": "sig.dns_signatures.1d72ccab2cae5b287a12"
+    },
+    {
+      "activation": "none",
+      "application_id": "app.duckduckgo",
+      "association_class": "application_endpoint",
+      "display_name": "DuckDuckGo Search",
+      "domain": "html.duckduckgo.com",
+      "identity_scope": "observed_application_service_context",
+      "rule_version": 1,
+      "signature_id": "sig.dns_signatures.c67a61ab3d9850483f1b"
+    },
+    {
+      "activation": "none",
+      "application_id": "app.gitlab",
+      "association_class": "application_endpoint",
+      "display_name": "GitLab",
+      "domain": "gitlab.com",
+      "identity_scope": "observed_application_service_context",
+      "rule_version": 1,
+      "signature_id": "sig.dns_signatures.6ca40c09afddd740db64"
+    },
+    {
+      "activation": "none",
+      "application_id": "app.gmail",
+      "association_class": "application_endpoint",
+      "display_name": "Gmail",
+      "domain": "mail.google.com",
+      "identity_scope": "observed_application_service_context",
+      "rule_version": 1,
+      "signature_id": "sig.dns_signatures.e738feef5dd263b4d14e"
+    },
+    {
+      "activation": "none",
+      "application_id": "app.google-calendar",
+      "association_class": "application_endpoint",
+      "display_name": "Google Calendar",
+      "domain": "calendar.google.com",
+      "identity_scope": "observed_application_service_context",
+      "rule_version": 1,
+      "signature_id": "sig.dns_signatures.c3e7800676fa94512b34"
+    },
+    {
+      "activation": "none",
+      "application_id": "app.google-drive",
+      "association_class": "application_endpoint",
+      "display_name": "Google Drive",
+      "domain": "drive.google.com",
+      "identity_scope": "observed_application_service_context",
+      "rule_version": 2,
+      "signature_id": "sig.dns_signatures.099deedb2c173ae1ce53"
+    },
+    {
+      "activation": "none",
+      "application_id": "app.google-meet",
+      "association_class": "application_endpoint",
+      "display_name": "Google Meet",
+      "domain": "meet.google.com",
+      "identity_scope": "observed_application_service_context",
+      "rule_version": 2,
+      "signature_id": "sig.dns_signatures.c75a2e4d8e193518e1e9"
+    },
+    {
+      "activation": "none",
+      "application_id": "app.google-messages",
+      "association_class": "application_endpoint",
+      "display_name": "Google Messages",
+      "domain": "messages.google.com",
+      "identity_scope": "observed_application_service_context",
+      "rule_version": 1,
+      "signature_id": "sig.dns_signatures.caf080a78adb17058879"
+    },
+    {
+      "activation": "none",
+      "application_id": "app.messenger",
+      "association_class": "application_endpoint",
+      "display_name": "Messenger",
+      "domain": "messenger.com",
+      "identity_scope": "observed_application_service_context",
+      "rule_version": 2,
+      "signature_id": "sig.dns_signatures.44190f50f9ddc504d5f6"
+    },
+    {
+      "activation": "none",
+      "application_id": "app.microsoft-365-admin",
+      "association_class": "application_endpoint",
+      "display_name": "Microsoft 365 admin center",
+      "domain": "admin.microsoft.com",
+      "identity_scope": "observed_application_service_context",
+      "rule_version": 1,
+      "signature_id": "sig.dns_signatures.d3630110b1d040adf6b2"
+    },
+    {
+      "activation": "none",
+      "application_id": "app.microsoft-copilot",
+      "association_class": "application_endpoint",
+      "display_name": "Microsoft Copilot",
+      "domain": "copilot.cloud.microsoft",
+      "identity_scope": "observed_application_service_context",
+      "rule_version": 2,
+      "signature_id": "sig.dns_signatures.c9f1e8c207eab1ed7a03"
+    },
+    {
+      "activation": "none",
+      "application_id": "app.microsoft-copilot",
+      "association_class": "application_endpoint",
+      "display_name": "Microsoft 365 Copilot",
+      "domain": "cr.m365copilotapp.svc.cloud.microsoft",
+      "identity_scope": "observed_application_service_context",
+      "rule_version": 1,
+      "signature_id": "sig.dns_signatures.6c9a1eda1b625841d662"
+    },
+    {
+      "activation": "none",
+      "application_id": "app.microsoft-forms",
+      "association_class": "application_endpoint",
+      "display_name": "Microsoft Forms",
+      "domain": "forms.office.com",
+      "identity_scope": "observed_application_service_context",
+      "rule_version": 1,
+      "signature_id": "sig.dns_signatures.eed33af1e8296569963f"
+    },
+    {
+      "activation": "none",
+      "application_id": "app.microsoft-teams",
+      "association_class": "application_endpoint",
+      "display_name": "Microsoft Teams",
+      "domain": "api-emea.flightproxy.teams.microsoft.com",
+      "identity_scope": "observed_application_service_context",
+      "rule_version": 1,
+      "signature_id": "sig.dns_signatures.d412cd04eee4d84a3eb6"
+    },
+    {
+      "activation": "none",
+      "application_id": "app.microsoft-teams",
+      "association_class": "application_endpoint",
+      "display_name": "Microsoft Teams",
+      "domain": "dialin.teams.cloud.microsoft",
+      "identity_scope": "observed_application_service_context",
+      "rule_version": 1,
+      "signature_id": "sig.dns_signatures.f4f56d8747bd346cd86b"
+    },
+    {
+      "activation": "none",
+      "application_id": "app.microsoft-teams",
+      "association_class": "application_endpoint",
+      "display_name": "Microsoft Teams",
+      "domain": "gateway-eu.az.relay.teams.cloud.microsoft",
+      "identity_scope": "observed_application_service_context",
+      "rule_version": 1,
+      "signature_id": "sig.dns_signatures.9f4622a75f6c6501643f"
+    },
+    {
+      "activation": "none",
+      "application_id": "app.microsoft-teams",
+      "association_class": "application_endpoint",
+      "display_name": "Microsoft Teams",
+      "domain": "pub-ent-plce-10-t.trouter.teams.microsoft.com",
+      "identity_scope": "observed_application_service_context",
+      "rule_version": 1,
+      "signature_id": "sig.dns_signatures.3fdf90b2d9251e69e6c6"
+    },
+    {
+      "activation": "none",
+      "application_id": "app.microsoft-teams",
+      "association_class": "application_endpoint",
+      "display_name": "Microsoft Teams",
+      "domain": "teams.cloud.microsoft",
+      "identity_scope": "observed_application_service_context",
+      "rule_version": 1,
+      "signature_id": "sig.dns_signatures.4012ce3107789d63c992"
+    },
+    {
+      "activation": "none",
+      "application_id": "app.microsoft-teams",
+      "association_class": "application_endpoint",
+      "display_name": "Microsoft Teams",
+      "domain": "teams.microsoft.com",
+      "identity_scope": "observed_application_service_context",
+      "rule_version": 2,
+      "signature_id": "sig.dns_signatures.c5b761f74b14f2008f53"
+    },
+    {
+      "activation": "none",
+      "application_id": "app.netflix",
+      "association_class": "application_endpoint",
+      "display_name": "Netflix",
+      "domain": "appboot.netflix.com",
+      "identity_scope": "observed_application_service_context",
+      "rule_version": 1,
+      "signature_id": "sig.dns_signatures.9d8486c950dba67610c6"
+    },
+    {
+      "activation": "none",
+      "application_id": "app.netflix",
+      "association_class": "application_endpoint",
+      "display_name": "Netflix",
+      "domain": "secure.netflix.com",
+      "identity_scope": "observed_application_service_context",
+      "rule_version": 1,
+      "signature_id": "sig.dns_signatures.c20eccc7ea79c8cbae93"
+    },
+    {
+      "activation": "none",
+      "application_id": "app.netflix",
+      "association_class": "application_endpoint",
+      "display_name": "Netflix",
+      "domain": "uiboot.netflix.com",
+      "identity_scope": "observed_application_service_context",
+      "rule_version": 1,
+      "signature_id": "sig.dns_signatures.af31677eeb8d80604ec8"
+    },
+    {
+      "activation": "none",
+      "application_id": "app.netflix",
+      "association_class": "application_endpoint",
+      "display_name": "Netflix",
+      "domain": "www.netflix.com",
+      "identity_scope": "observed_application_service_context",
+      "rule_version": 1,
+      "signature_id": "sig.dns_signatures.55b576492f9980446134"
+    },
+    {
+      "activation": "none",
+      "application_id": "app.outlook",
+      "association_class": "application_endpoint",
+      "display_name": "Outlook / Exchange Online",
+      "domain": "outlook.cloud.microsoft",
+      "identity_scope": "observed_application_service_context",
+      "rule_version": 1,
+      "signature_id": "sig.dns_signatures.8f5eb4c0e48177c87741"
+    },
+    {
+      "activation": "none",
+      "application_id": "app.outlook",
+      "association_class": "application_endpoint",
+      "display_name": "Outlook / Exchange Online",
+      "domain": "outlook.office.com",
+      "identity_scope": "observed_application_service_context",
+      "rule_version": 2,
+      "signature_id": "sig.dns_signatures.ebca773ea00746ef10f1"
+    },
+    {
+      "activation": "none",
+      "application_id": "app.outlook",
+      "association_class": "application_endpoint",
+      "display_name": "Outlook / Exchange Online",
+      "domain": "outlook.office365.com",
+      "identity_scope": "observed_application_service_context",
+      "rule_version": 1,
+      "signature_id": "sig.dns_signatures.2e75058ac491e10158de"
+    },
+    {
+      "activation": "none",
+      "application_id": "app.prime-video",
+      "association_class": "application_endpoint",
+      "display_name": "Prime Video",
+      "domain": "primevideo.com",
+      "identity_scope": "observed_application_service_context",
+      "rule_version": 1,
+      "signature_id": "sig.dns_signatures.1c2b6ebd6a19edc453ee"
+    },
+    {
+      "activation": "none",
+      "application_id": "app.prime-video",
+      "association_class": "application_endpoint",
+      "display_name": "Prime Video",
+      "domain": "www.primevideo.com",
+      "identity_scope": "observed_application_service_context",
+      "rule_version": 1,
+      "signature_id": "sig.dns_signatures.11eb74f98e7fae1f64e5"
+    },
+    {
+      "activation": "none",
+      "application_id": "app.proton-calendar",
+      "association_class": "application_endpoint",
+      "display_name": "Proton Calendar",
+      "domain": "calendar.proton.me",
+      "identity_scope": "observed_application_service_context",
+      "rule_version": 1,
+      "signature_id": "sig.dns_signatures.4555e01040ab66870c98"
+    },
+    {
+      "activation": "none",
+      "application_id": "app.proton-mail",
+      "association_class": "application_endpoint",
+      "display_name": "Proton Mail",
+      "domain": "mail.proton.me",
+      "identity_scope": "observed_application_service_context",
+      "rule_version": 1,
+      "signature_id": "sig.dns_signatures.f6ea54f0542f349a700b"
+    },
+    {
+      "activation": "none",
+      "application_id": "app.prowlarr",
+      "association_class": "application_endpoint",
+      "display_name": "Prowlarr",
+      "domain": "indexers.prowlarr.com",
+      "identity_scope": "observed_application_service_context",
+      "rule_version": 2,
+      "signature_id": "sig.dns_signatures.644ed9df282ee6c3c1fb"
+    },
+    {
+      "activation": "none",
+      "application_id": "app.roblox",
+      "association_class": "application_endpoint",
+      "display_name": "Roblox",
+      "domain": "www.roblox.com",
+      "identity_scope": "observed_application_service_context",
+      "rule_version": 1,
+      "signature_id": "sig.dns_signatures.bc59428b22c756bd9e1b"
+    },
+    {
+      "activation": "none",
+      "application_id": "app.snapchat",
+      "association_class": "application_endpoint",
+      "display_name": "Snapchat",
+      "domain": "web.snapchat.com",
+      "identity_scope": "observed_application_service_context",
+      "rule_version": 1,
+      "signature_id": "sig.dns_signatures.7167fc5641f46dcc7260"
+    },
+    {
+      "activation": "none",
+      "application_id": "app.sonarr",
+      "association_class": "application_endpoint",
+      "display_name": "Sonarr",
+      "domain": "skyhook.sonarr.tv",
+      "identity_scope": "observed_application_service_context",
+      "rule_version": 1,
+      "signature_id": "sig.dns_signatures.33309a85c396a7856d21"
+    },
+    {
+      "activation": "none",
+      "application_id": "app.spotify",
+      "association_class": "application_endpoint",
+      "display_name": "Spotify",
+      "domain": "open.spotify.com",
+      "identity_scope": "observed_application_service_context",
+      "rule_version": 1,
+      "signature_id": "sig.dns_signatures.391f1cb0db90a2b1d542"
+    },
+    {
+      "activation": "none",
+      "application_id": "app.spotify",
+      "association_class": "application_endpoint",
+      "display_name": "Spotify",
+      "domain": "play.spotify.com",
+      "identity_scope": "observed_application_service_context",
+      "rule_version": 1,
+      "signature_id": "sig.dns_signatures.1fbae5a7ec5e08e2a556"
+    },
+    {
+      "activation": "none",
+      "application_id": "app.telegram",
+      "association_class": "application_endpoint",
+      "display_name": "Telegram",
+      "domain": "web.t.me",
+      "identity_scope": "observed_application_service_context",
+      "rule_version": 1,
+      "signature_id": "sig.dns_signatures.698898440df9ee998716"
+    },
+    {
+      "activation": "none",
+      "application_id": "app.telegram",
+      "association_class": "application_endpoint",
+      "display_name": "Telegram",
+      "domain": "web.telegram.org",
+      "identity_scope": "observed_application_service_context",
+      "rule_version": 1,
+      "signature_id": "sig.dns_signatures.d785a9191c6a46c72188"
+    },
+    {
+      "activation": "none",
+      "application_id": "app.tiktok",
+      "association_class": "application_endpoint",
+      "display_name": "TikTok",
+      "domain": "www.tiktok.com",
+      "identity_scope": "observed_application_service_context",
+      "rule_version": 1,
+      "signature_id": "sig.dns_signatures.3c4d989f1174307de6f4"
+    },
+    {
+      "activation": "none",
+      "application_id": "app.ublock-origin",
+      "association_class": "application_endpoint",
+      "display_name": "uBlock Origin",
+      "domain": "ublockorigin.github.io",
+      "identity_scope": "observed_application_service_context",
+      "rule_version": 1,
+      "signature_id": "sig.dns_signatures.75f9a4b4a3a19d852b4f"
+    },
+    {
+      "activation": "none",
+      "application_id": "app.ublock-origin",
+      "association_class": "application_endpoint",
+      "display_name": "uBlock Origin",
+      "domain": "ublockorigin.pages.dev",
+      "identity_scope": "observed_application_service_context",
+      "rule_version": 1,
+      "signature_id": "sig.dns_signatures.77856b4165504eccdd19"
+    },
+    {
+      "activation": "none",
+      "application_id": "app.wayback-machine",
+      "association_class": "application_endpoint",
+      "display_name": "Wayback Machine",
+      "domain": "web.archive.org",
+      "identity_scope": "observed_application_service_context",
+      "rule_version": 1,
+      "signature_id": "sig.dns_signatures.b76db39c7ebcf8e9b39d"
+    },
+    {
+      "activation": "none",
+      "application_id": "app.whatsapp",
+      "association_class": "application_endpoint",
+      "display_name": "WhatsApp",
+      "domain": "web.whatsapp.com",
+      "identity_scope": "observed_application_service_context",
+      "rule_version": 1,
+      "signature_id": "sig.dns_signatures.9822035447d46a20657a"
+    },
+    {
+      "activation": "none",
+      "application_id": "app.yahoo-search",
+      "association_class": "application_endpoint",
+      "display_name": "Yahoo Search",
+      "domain": "search.yahoo.com",
+      "identity_scope": "observed_application_service_context",
+      "rule_version": 1,
+      "signature_id": "sig.dns_signatures.d78ec7d2f2edcdbba068"
+    },
+    {
+      "activation": "none",
+      "application_id": "app.youtube",
+      "association_class": "application_endpoint",
+      "display_name": "YouTube",
+      "domain": "www.youtube.com",
+      "identity_scope": "observed_application_service_context",
+      "rule_version": 1,
+      "signature_id": "sig.dns_signatures.9026e1739022b1522d2b"
+    },
+    {
+      "activation": "none",
+      "application_id": "app.youtube",
+      "association_class": "application_endpoint",
+      "display_name": "YouTube",
+      "domain": "youtube.com",
+      "identity_scope": "observed_application_service_context",
+      "rule_version": 1,
+      "signature_id": "sig.dns_signatures.f0a9e8412a59867bfd80"
+    },
+    {
+      "activation": "none",
+      "application_id": "app.zoom",
+      "association_class": "application_endpoint",
+      "display_name": "Zoom",
+      "domain": "zoom.us",
+      "identity_scope": "observed_application_service_context",
+      "rule_version": 1,
+      "signature_id": "sig.dns_signatures.fb9d1af4bd4bdd0b57a7"
+    }
+  ],
+  "schema": "argos-application-identity-map-v1",
+  "source_catalog_sha256": "f9fdc1d941e8a49127278f606eecd7397bdd5433ceefde8214970da1af75c11f",
+  "unmapped_explicit_endpoint_count": 0,
+  "version": "2026.12.09.1"
+}

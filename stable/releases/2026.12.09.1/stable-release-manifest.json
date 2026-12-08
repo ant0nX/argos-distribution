@@ -1,0 +1,106 @@
+{
+  "activation_eligible": false,
+  "artifacts": {
+    "application-identity-map.json": {
+      "bytes": 19696,
+      "compatibility": {
+        "catalog_sha256": "e59ac37b6e9064e7f24eaf32e956f03449f562ccc324f7a921ab2f6c0951c300",
+        "format": "argos-application-identity-map-v1",
+        "usage": "application_service_context"
+      },
+      "record_count": 53,
+      "role": "application_identity_map",
+      "sha256": "7c5a4647c488f3a4b85c12936d47f00935db5b2f40c490b64dc032cce0e22dea",
+      "url": "https://github.com/ant0nX/argos-distribution/releases/download/stable-v2026.12.09.1/application-identity-map.json"
+    },
+    "argos-application-dns.argosig2": {
+      "bytes": 265679,
+      "compatibility": {
+        "channel": "stable",
+        "format": "ARGOSIG2",
+        "format_version": 4,
+        "os_identity_vote": false,
+        "process_identity_vote": false,
+        "usage": "context_only"
+      },
+      "record_count": 6866,
+      "role": "application_dns_context",
+      "sha256": "e59ac37b6e9064e7f24eaf32e956f03449f562ccc324f7a921ab2f6c0951c300",
+      "url": "https://github.com/ant0nX/argos-distribution/releases/download/stable-v2026.12.09.1/argos-application-dns.argosig2"
+    },
+    "argos-domain-categories.bin": {
+      "bytes": 1261488,
+      "compatibility": {
+        "format": "ARGDOM3",
+        "format_version": 3,
+        "usage": "category_context"
+      },
+      "record_count": 174879,
+      "role": "domain_category_context",
+      "sha256": "9ba6ad0b238568cfe1edcf6747204bb67bd16f4611974c2ff6081e56ce9a356d",
+      "url": "https://github.com/ant0nX/argos-distribution/releases/download/stable-v2026.12.09.1/argos-domain-categories.bin"
+    },
+    "argos-ja4-context.argosig2": {
+      "bytes": 39712,
+      "compatibility": {
+        "channel": "stable",
+        "exclusive_client_identity": false,
+        "format": "ARGOSIG2",
+        "format_version": 4,
+        "os_identity_vote": false,
+        "usage": "evaluation_only"
+      },
+      "record_count": 15,
+      "role": "ja4_client_context",
+      "sha256": "6fae9408d0139e1fb3e139edfc94091b76d7d009bad675cda606b644d27dddca",
+      "url": "https://github.com/ant0nX/argos-distribution/releases/download/stable-v2026.12.09.1/argos-ja4-context.argosig2"
+    },
+    "argos-signatures-primary.argosig2": {
+      "bytes": 800077,
+      "compatibility": {
+        "channel": "stable",
+        "format": "ARGOSIG2",
+        "format_version": 4,
+        "mixed_generation_allowed": false,
+        "structured_producer_contract": {
+          "contract_id": "argos-sniffer-evidence",
+          "schema_max": 6,
+          "schema_min": 6
+        }
+      },
+      "record_count": 35226,
+      "role": "primary_signature_catalog",
+      "sha256": "7f177193f25ffab241047763b009259bca005e53f1c079523e20f0f3802fa2c6",
+      "url": "https://github.com/ant0nX/argos-distribution/releases/download/stable-v2026.12.09.1/argos-signatures-primary.argosig2"
+    }
+  },
+  "atomic_latest": true,
+  "authenticity": {
+    "activation_eligible": false,
+    "asset": "authenticity.json",
+    "policy_id": "argos-artifact-authenticity-v1",
+    "signed": false
+  },
+  "channel": "stable",
+  "deployment": false,
+  "latest_endpoint": "https://raw.githubusercontent.com/ant0nX/argos-distribution/main/stable/latest.json",
+  "no_staging_distribution": true,
+  "no_testing_distribution": true,
+  "qualification": {
+    "asset": "qualification.json",
+    "native_dns_negative": 6882,
+    "native_dns_positive": 6866,
+    "native_ja4_negative": 15,
+    "native_ja4_positive": 15,
+    "reproducible": true
+  },
+  "qualification_sha256": "2e7a7e88e73db591045b42dca9c9f470cc8086b8b70beb6592d2e38e899d97da",
+  "release_url": "https://github.com/ant0nX/argos-distribution/releases/tag/stable-v2026.12.09.1",
+  "repository": "ant0nX/argos-distribution",
+  "schema": "argos-stable-distribution-v1",
+  "source_commit": "c0f45a2e",
+  "source_release_manifest_sha256": "38203d1d9d18d92cdde31869cea47462f581e05547514bd3b766cffe57be720f",
+  "stable_source_sha256": "f9fdc1d941e8a49127278f606eecd7397bdd5433ceefde8214970da1af75c11f",
+  "tag": "stable-v2026.12.09.1",
+  "version": "2026.12.09.1"
+}

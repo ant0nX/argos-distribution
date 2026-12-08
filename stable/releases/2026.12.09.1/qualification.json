@@ -1,0 +1,23 @@
+{
+  "activation": "none",
+  "application_distinct_identities": 36,
+  "application_identity_map_count": 53,
+  "arbitrary_channel_header_relabel_insufficient": true,
+  "complete_rebuild_byte_identical": true,
+  "core_legacy_dns_apps_retained": 27487,
+  "core_w021_record_parity": "PASS",
+  "ja4_context_rules": 15,
+  "ja4_identity_votes": 0,
+  "native_dns_negative": 6882,
+  "native_dns_negative_status": "PASS",
+  "native_dns_positive": 6866,
+  "native_dns_positive_status": "PASS",
+  "native_ja4_negative": 15,
+  "native_ja4_negative_status": "PASS",
+  "native_ja4_positive": 15,
+  "native_ja4_positive_status": "PASS",
+  "promoted_structured_total": 65,
+  "release_integration_required": true,
+  "source_only_stable": true,
+  "structured_testing_status_remaining": 0
+}
