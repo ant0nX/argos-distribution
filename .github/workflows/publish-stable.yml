@@ -51,10 +51,32 @@ jobs:
           echo "dir=$dir" >> "$GITHUB_OUTPUT"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
 
-      - name: Verify local Stable-only contract
+      - name: Verify local Stable-only contract and hash-bound publish request
         run: |
           set -euo pipefail
-          python3 scripts/verify_stable_release.py             --release-dir "${{ steps.select.outputs.dir }}" --repo "$REPO"
+          dir="${{ steps.select.outputs.dir }}"
+          version="${{ steps.select.outputs.version }}"
+          python3 scripts/verify_stable_release.py --release-dir "$dir" --repo "$REPO"
+          python3 - "$version" "$dir" <<'PY'
+          import hashlib,json,pathlib,sys
+          version,root=sys.argv[1],pathlib.Path(sys.argv[2])
+          req=json.load(open(f"stable/publish-requests/{version}.json"))
+          manifest=json.load(open(root/"stable-release-manifest.json"))
+          def sha(p): return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
+          expected={
+            "schema":"argos-stable-publish-request-v1",
+            "version":version,
+            "tag":manifest["tag"],
+            "stable_source_sha256":manifest["stable_source_sha256"],
+            "release_manifest_sha256":sha(root/"stable-release-manifest.json"),
+            "checksums_sha256":sha(root/"SHA256SUMS.txt"),
+            "no_staging":True,
+            "no_testing":True,
+            "deployment":False,
+          }
+          if req != expected:
+              raise SystemExit(f"publish request hash/contract mismatch: {req!r} != {expected!r}")
+          PY
 
       - name: Create or validate draft Stable release
         id: release
