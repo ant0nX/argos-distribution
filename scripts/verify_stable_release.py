@@ -84,5 +84,3 @@ def main():
   a.write_latest.write_text(json.dumps(x,indent=2,sort_keys=True)+"\n")
  print("STABLE_DISTRIBUTION_VERIFY_PASS",m["version"],len(m["artifacts"]),m["activation_eligible"])
 if __name__=="__main__":main()
-
-[executed on device: argos-remote (44913c0e-f900-4710-8530-4a63cc18c897)]
