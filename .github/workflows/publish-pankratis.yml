@@ -1,0 +1,41 @@
+name: Publish Pankratis Signature Candidates
+on:
+  push:
+    branches: [main]
+    paths:
+      - "pankratis/signatures/publish-requests/*.json"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Existing Pankratis version-build request, e.g. 2026.12.07.1-b8"
+        required: true
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: pankratis-signature-distribution
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'ant0nX/argos-distribution' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REQUEST_VERSION: ${{ inputs.version }}
+      EVENT_BEFORE: ${{ github.event.before }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Select approved request and publish isolated candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            version="$REQUEST_VERSION"
+          else
+            mapfile -t requests < <(git diff --name-only "$EVENT_BEFORE" "$GITHUB_SHA" | sed -nE 's#^pankratis/signatures/publish-requests/([^/]+)\.json$#\1#p' | sort -u)
+            test "${#requests[@]}" -eq 1
+            version="${requests[0]}"
+          fi
+          python3 scripts/publish_pankratis_candidate.py --request-version "$version" --publish
