@@ -1,0 +1,11 @@
+{
+  "schema": "argos-stable-publish-request-v1",
+  "version": "2026.12.09.1",
+  "tag": "stable-v2026.12.09.1",
+  "source": "antoni0s-group/argos-signatures@fa9aca92",
+  "stable_source_commit": "c0f45a2e",
+  "release_manifest_sha256": "013cab9d24c1c86689e2afb28477b8497938629ed92048b90b2990d4af065f96",
+  "no_staging": true,
+  "no_testing": true,
+  "deployment": false
+}
