@@ -1,8 +1,8 @@
 # Argos Pankratis — signature distribution
 
-Proposed coordination contract, see [issue #1](https://github.com/ant0nX/argos-distribution/issues/1). This directory is reserved for **Argos Pankratis (OpenWrt)**, not Argos Pankritis (Hub/LuCI).
+Permanent distribution contract, see [issue #1](https://github.com/ant0nX/argos-distribution/issues/1). This directory is reserved for **Argos Pankratis (OpenWrt)**, not Argos Pankritis (Hub/LuCI).
 
-- Discovery: `pankratis/signatures/latest.json` (not published until an exact verified release is available).
+- Discovery: `pankratis/signatures/latest.json` (advanced only after exact public downloads).
 - Immutable release tag: `pankratis-signatures-vYYYY.MM.DD.N-bN`.
 - Versioned assets: `release-manifest.json`, `argos-signatures-argdom3.bin`, `SHA256SUMS.txt`.
 - Discovery document must be byte-identical to the versioned release manifest.
@@ -15,3 +15,7 @@ Proposed coordination contract, see [issue #1](https://github.com/ant0nX/argos-d
 - No router deployment or restart is implied by publishing.
 
 Do not create a placeholder latest.json, nor advance discovery before exact immutable assets exist.
+
+## Publishing
+
+The existing legacy publisher continues to publish `signatures-v*` for installed clients. Submit a versioned JSON request under `pankratis/signatures/publish-requests/` with the exact legacy manifest SHA256, bundle SHA256 and byte count after native qualification. Use `2026.12.07.1-b8.json` as the template. The dedicated `publish-pankratis.yml` Actions workflow uses its own repository-scoped GITHUB_TOKEN (Contents:write), mirrors the exact legacy bytes into a product-specific prerelease, generates the schema-2 manifest, verifies every public release download, then commits only the Pankratis latest pointer. No PAT, official Ed25519 key, signed envelope, or Pankritis-specific variables required. Retry with workflow_dispatch for the same version-build; no overwrite, no pointer rollback, no global latest. Local preflight: `python3 scripts/publish_pankratis_candidate.py --request-version 2026.12.07.1-b8`.
