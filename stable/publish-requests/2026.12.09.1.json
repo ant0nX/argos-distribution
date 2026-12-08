@@ -1,11 +1,11 @@
 {
-  "checksums_sha256": "0adb26867420cb51d9804fefbf76aa36d466d6de87752bb6f6cff2590d64bae1",
-  "deployment": false,
-  "no_staging": true,
-  "no_testing": true,
-  "release_manifest_sha256": "013cab9d24c1c86689e2afb28477b8497938629ed92048b90b2990d4af065f96",
-  "schema": "argos-stable-publish-request-v1",
-  "stable_source_sha256": "f9fdc1d941e8a49127278f606eecd7397bdd5433ceefde8214970da1af75c11f",
-  "tag": "stable-v2026.12.09.1",
-  "version": "2026.12.09.1"
+    "checksums_sha256": "0adb26867420cb51d9804fefbf76aa36d466d6de87752bb6f6cff2590d64bae1",
+    "deployment": false,
+    "no_staging": true,
+    "no_testing": true,
+    "release_manifest_sha256": "013cab9d24c1c86689e2afb28477b8497938629ed92048b90b2990d4af065f96",
+    "schema": "argos-stable-publish-request-v1",
+    "stable_source_sha256": "f9fdc1d941e8a49127278f606eecd7397bdd5433ceefde8214970da1af75c11f",
+    "tag": "stable-v2026.12.09.1",
+    "version": "2026.12.09.1"
 }
