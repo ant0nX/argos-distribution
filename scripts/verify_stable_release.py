@@ -15,6 +15,10 @@ META=("authenticity.json","qualification.json","stable-release-manifest.json")
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def load(p):return json.loads(Path(p).read_text())
 def verify(root:Path,repo:str):
+ allowed=set(ARTIFACTS)|set(META)|{"SHA256SUMS.txt"}
+ if {p.name for p in root.iterdir()}!=allowed or any(p.is_symlink() or not p.is_file() for p in root.iterdir()):
+  raise ValueError("unexpected distribution files; exactly the approved asset set is required")
+ if repo!="ant0nX/argos-distribution":raise ValueError("canonical repository required")
  m=load(root/"stable-release-manifest.json")
  if m.get("schema")!="argos-stable-distribution-v1":raise ValueError("manifest schema")
  if m.get("repository")!=repo or m.get("channel")!="stable":raise ValueError("repo/channel")
@@ -28,7 +32,13 @@ def verify(root:Path,repo:str):
   p=root/name; a=m["artifacts"][name]
   if not p.is_file() or p.stat().st_size!=a["bytes"] or sha(p)!=a["sha256"]:raise ValueError("artifact drift: "+name)
   if a.get("record_count",0)<=0:raise ValueError("missing record count: "+name)
-  if f"/releases/download/{m['tag']}/{name}" not in a.get("url",""):raise ValueError("versioned URL drift: "+name)
+  if a.get("url")!=f"https://github.com/{repo}/releases/download/{m['tag']}/{name}":raise ValueError("versioned URL drift: "+name)
+ mapping=load(root/"application-identity-map.json")
+ dns=m["artifacts"]["argos-application-dns.argosig2"]
+ mp=m["artifacts"]["application-identity-map.json"]
+ if mapping.get("catalog_sha256")!=dns["sha256"] or mp["compatibility"].get("catalog_sha256")!=dns["sha256"] or len(mapping.get("records",[]))!=mp["record_count"]:raise ValueError("application map binding/count")
+ header=(root/"argos-domain-categories.bin").read_bytes()[:16]
+ if header[:8]!=b"ARGDOM3\0" or int.from_bytes(header[8:10],"little")!=3 or int.from_bytes(header[12:16],"little")!=m["artifacts"]["argos-domain-categories.bin"]["record_count"]:raise ValueError("ARGDOM3 format/count")
  auth=load(root/"authenticity.json")
  if auth.get("policy_id")!="argos-artifact-authenticity-v1":raise ValueError("trust policy")
  if auth.get("algorithm")!="Ed25519" or auth.get("format")!="minisign-compatible" or auth.get("mode")!="detached":
@@ -42,8 +52,11 @@ def verify(root:Path,repo:str):
  elif auth.get("signed") is True:
   raise ValueError("signed mode requires provisioned cryptographic verifier; refusing metadata-only trust")
  else:raise ValueError("signed flag")
+ if auth.get("version")!=v or auth.get("channel")!="stable":raise ValueError("authenticity version/channel")
+ if m.get("authenticity")!={"asset":"authenticity.json","policy_id":auth["policy_id"],"signed":auth["signed"],"activation_eligible":auth["activation_eligible"]}:raise ValueError("authenticity summary mismatch")
  if m.get("activation_eligible")!=auth.get("activation_eligible"):raise ValueError("activation metadata mismatch")
  q=load(root/"qualification.json")
+ if m.get("qualification_sha256")!=sha(root/"qualification.json"):raise ValueError("qualification hash")
  if not q.get("complete_rebuild_byte_identical") or not q.get("source_only_stable"):raise ValueError("qualification")
  expected=[*ARTIFACTS,*META]
  rows=(root/"SHA256SUMS.txt").read_text().splitlines()
@@ -71,3 +84,5 @@ def main():
   a.write_latest.write_text(json.dumps(x,indent=2,sort_keys=True)+"\n")
  print("STABLE_DISTRIBUTION_VERIFY_PASS",m["version"],len(m["artifacts"]),m["activation_eligible"])
 if __name__=="__main__":main()
+
+[executed on device: argos-remote (44913c0e-f900-4710-8530-4a63cc18c897)]
