@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "stable/publish-requests/**"
+      - "pankritis/signatures/publish-requests/*.json"
 
 permissions:
   contents: write
@@ -37,67 +37,53 @@ jobs:
           fi
           mapfile -t versions < <(
             printf '%s\n' "$files" |
-              sed -nE -e 's#^stable/releases/([^/]+)/.*#\1#p'                        -e 's#^stable/publish-requests/([^/]+)\.json$#\1#p' |
+              sed -nE -e 's#^pankritis/signatures/releases/([^/]+)/.*#\1#p'                        -e 's#^pankritis/signatures/publish-requests/([^/]+)\.json$#\1#p' |
               sort -u
           )
           test "${#versions[@]}" -eq 1
           version="${versions[0]}"
-          dir="stable/releases/$version"
+          [[ "$version" =~ ^[0-9]{4}\.[0-9]{2}\.[0-9]{2}\.[1-9][0-9]{0,5}$ ]]
+          test "$REPO" = ant0nX/argos-distribution
+          dir="pankritis/signatures/releases/$version"
           test -d "$dir"
-          test -f "$dir/stable-release-manifest.json"
-          tag="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["tag"])' "$dir/stable-release-manifest.json")"
-          test "$tag" = "stable-v$version"
+          test -f "$dir/MANIFEST.json"
+          tag="pankritis-signatures-v$version"
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "dir=$dir" >> "$GITHUB_OUTPUT"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
 
-      - name: Verify local Stable-only contract and hash-bound publish request
+      - name: Verify official signed Pankritis transport and request
+        env:
+          PUBLIC_KEY_B64: ${{ vars.PANKRITIS_TRUSTED_PUBLIC_KEY_B64 }}
+          PUBLIC_KEY_SHA256: ${{ vars.PANKRITIS_TRUSTED_PUBLIC_KEY_SHA256 }}
         run: |
           set -euo pipefail
+          test -n "$PUBLIC_KEY_B64" && test -n "$PUBLIC_KEY_SHA256"
+          printf '%s' "$PUBLIC_KEY_B64" | base64 --decode > "$RUNNER_TEMP/pankritis.pub"
           dir="${{ steps.select.outputs.dir }}"
           version="${{ steps.select.outputs.version }}"
-          python3 scripts/verify_stable_release.py --release-dir "$dir" --repo "$REPO"
-          python3 - "$version" "$dir" <<'PY'
-          import hashlib,json,pathlib,sys
-          version,root=sys.argv[1],pathlib.Path(sys.argv[2])
-          req=json.load(open(f"stable/publish-requests/{version}.json"))
-          manifest=json.load(open(root/"stable-release-manifest.json"))
-          def sha(p): return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
-          expected={
-            "schema":"argos-stable-publish-request-v1",
-            "version":version,
-            "tag":manifest["tag"],
-            "stable_source_sha256":manifest["stable_source_sha256"],
-            "release_manifest_sha256":sha(root/"stable-release-manifest.json"),
-            "checksums_sha256":sha(root/"SHA256SUMS.txt"),
-            "no_staging":True,
-            "no_testing":True,
-            "deployment":False,
-          }
-          if req != expected:
-              raise SystemExit(f"publish request hash/contract mismatch: {req!r} != {expected!r}")
-          PY
+          python3 scripts/verify_pankritis_distribution.py --release-dir "$dir" --version "$version" --key "$RUNNER_TEMP/pankritis.pub" --key-sha256 "$PUBLIC_KEY_SHA256" --request "pankritis/signatures/publish-requests/$version.json"
 
       - name: Create or validate draft Stable release
         id: release
         shell: bash
         run: |
           set -euo pipefail
-          gh api "repos/$REPO/releases?per_page=100" > /tmp/releases.json
+          gh api --paginate --slurp "repos/$REPO/releases?per_page=100" > /tmp/releases.json
           id="$(python3 - <<'PY'
           import json,os
-          rows=[r for r in json.load(open("/tmp/releases.json")) if r.get("tag_name")==os.environ["TAG"]]
+          rows=[r for page in json.load(open("/tmp/releases.json")) for r in page if r.get("tag_name")==os.environ["TAG"]]
           if len(rows)>1: raise SystemExit("duplicate release tag")
           print(rows[0]["id"] if rows else "")
           PY
           )"
           if [ -z "$id" ]; then
-            body="Stable-only ARGOS signature distribution $VERSION. Qualified Stable content; runtime activation remains forbidden until the production Ed25519 publisher key is provisioned and detached signatures verify. No Staging/Testing distribution. Publication is not deployment."
+            body="Product-specific signed Argos Pankritis Stable signatures $VERSION. No deployment."
             python3 - <<'PY' > /tmp/create.json
           import json,os
           print(json.dumps({
             "tag_name":os.environ["TAG"],"target_commitish":os.environ["GITHUB_SHA"],
-            "name":"ARGOS Stable Signatures "+os.environ["VERSION"],
+            "name":"Argos Pankritis Stable Signatures "+os.environ["VERSION"],
             "body":os.environ["BODY"],"draft":True,"prerelease":True,"make_latest":"false"}))
           PY
             gh api -X POST "repos/$REPO/releases"               -H "Content-Type: application/json" --input /tmp/create.json > /tmp/release.json
@@ -115,7 +101,7 @@ jobs:
         env:
           TAG: ${{ steps.select.outputs.tag }}
           VERSION: ${{ steps.select.outputs.version }}
-          BODY: "Stable-only ARGOS signature distribution. Qualified Stable content; unsigned activation remains forbidden. No Staging/Testing distribution. No deployment."
+          BODY: "Product-specific signed Argos Pankritis Stable signatures. No Staging/Testing distribution. No deployment."
 
       - name: Upload immutable assets without overwrite
         shell: bash
@@ -197,48 +183,64 @@ jobs:
             test "$(sha256sum "$path" | awk '{print $1}')" = "$(sha256sum "/tmp/stable-download/$name" | awk '{print $1}')"
           done
 
-      - name: Advance stable/latest.json after all publication checks
+      - name: Verify versioned raw downloads and advance signed discovery atomically
         shell: bash
+        env:
+          PUBLIC_KEY_SHA256: ${{ vars.PANKRITIS_TRUSTED_PUBLIC_KEY_SHA256 }}
         run: |
           set -euo pipefail
           dir="${{ steps.select.outputs.dir }}"
           version="${{ steps.select.outputs.version }}"
+          ns=pankritis/signatures
+          mkdir -p "$RUNNER_TEMP/raw-verified"
+          for path in "$dir"/*; do
+            name="$(basename "$path")"
+            curl --fail --silent --show-error --retry 8 --retry-delay 2 --retry-all-errors "https://raw.githubusercontent.com/$REPO/main/$dir/$name" -o "$RUNNER_TEMP/raw-verified/$name"
+            cmp "$path" "$RUNNER_TEMP/raw-verified/$name"
+          done
           git fetch origin main
-          git checkout -B stable-latest-pointer origin/main
-          python3 scripts/verify_stable_release.py             --release-dir "$dir" --repo "$REPO" --write-latest stable/latest.json
-          python3 - <<'PY'
-          import json, pathlib, subprocess
-          p=pathlib.Path("stable/latest.json"); new=json.loads(p.read_text())
-          try:
-              old=json.loads(subprocess.check_output(["git","show","HEAD:stable/latest.json"],text=True))
-          except subprocess.CalledProcessError:
-              old=None
-          def vt(v): return tuple(map(int,v.split(".")))
-          if old and vt(old["version"])>vt(new["version"]):
-              raise SystemExit("refusing Stable latest rollback")
+          git checkout -B pankritis-latest-pointer origin/main
+          # Never publish a pointer for files altered since the checked release.
+          for path in "$RUNNER_TEMP/raw-verified"/*; do
+            cmp "$path" "$dir/$(basename "$path")"
+          done
+          python3 scripts/verify_pankritis_distribution.py --release-dir "$dir" --version "$version" --key "$RUNNER_TEMP/pankritis.pub" --key-sha256 "$PUBLIC_KEY_SHA256" --request "$ns/publish-requests/$version.json"
+          python3 - "$ns" "$dir" <<'PY'
+          import json, pathlib, sys
+          ns, src = map(pathlib.Path,sys.argv[1:])
+          latest=ns/"latest.json"; signature=ns/"latest.json.minisig"
+          new=json.loads((src/"latest.json").read_bytes())
+          if latest.exists() != signature.exists():
+              raise SystemExit("incomplete existing signed discovery")
+          if latest.exists():
+              old=json.loads(latest.read_bytes())
+              if old.get("product")!="argos-pankritis" or old.get("channel")!="stable":
+                  raise SystemExit("foreign discovery pointer")
+              def vt(v): return tuple(map(int,v.split(".")))
+              if vt(old["version"])>vt(new["version"]):
+                  raise SystemExit("refusing Stable latest rollback")
+              if vt(old["version"])==vt(new["version"]) and (latest.read_bytes()!=(src/"latest.json").read_bytes() or signature.read_bytes()!=(src/"latest.json.minisig").read_bytes()):
+                  raise SystemExit("immutable discovery version drift")
+          latest.write_bytes((src/"latest.json").read_bytes())
+          signature.write_bytes((src/"latest.json.minisig").read_bytes())
           PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add stable/latest.json
-          if git diff --cached --quiet; then
-            echo "latest already exact"
-          else
-            git commit -m "stable: advance latest to $version"
+          git add "$ns/latest.json" "$ns/latest.json.minisig"
+          if ! git diff --cached --quiet; then
+            git commit -m "pankritis: advance signed Stable discovery to $version"
             git push origin HEAD:main
           fi
 
-      - name: Final public latest endpoint verification
+      - name: Verify signed discovery over public raw endpoint
         shell: bash
         run: |
           set -euo pipefail
-          version="${{ steps.select.outputs.version }}"
-          expected="$(sha256sum stable/latest.json | awk '{print $1}')"
-          for n in 1 2 3 4 5 6 7 8; do
-            if curl --fail --location --silent --show-error               -H 'Cache-Control: no-cache'               "https://raw.githubusercontent.com/$REPO/main/stable/latest.json" -o /tmp/latest.json &&
-              [ "$(sha256sum /tmp/latest.json | awk '{print $1}')" = "$expected" ]; then
-              break
-            fi
-            sleep "$n"
+          ns=pankritis/signatures
+          for name in latest.json latest.json.minisig; do
+            for n in 1 2 3 4 5 6 7 8; do
+              if curl --fail --silent --show-error -H 'Cache-Control: no-cache' "https://raw.githubusercontent.com/$REPO/main/$ns/$name" -o "$RUNNER_TEMP/$name" && cmp "$ns/$name" "$RUNNER_TEMP/$name"; then break; fi
+              sleep "$n"
+            done
+            cmp "$ns/$name" "$RUNNER_TEMP/$name"
           done
-          test "$(sha256sum /tmp/latest.json | awk '{print $1}')" = "$expected"
-          test "$(python3 -c 'import json; print(json.load(open("/tmp/latest.json"))["version"])')" = "$version"
