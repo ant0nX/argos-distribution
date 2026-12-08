@@ -1,6 +1,6 @@
 # ARGOS Stable signature distribution
 
-This directory is the public Stable-only signature distribution contract.
+This repository is the **single official download source** for Stable ARGOS signature artifacts used by all Argos consumers. This directory defines the Stable-only distribution contract.
 
 ## Permanent endpoint
 
@@ -18,7 +18,7 @@ Immutable publication inputs live under:
 
 `stable/releases/<version>/`
 
-The GitHub workflow publishes the same files at:
+A hash-bound `stable/publish-requests/<version>.json` request is validated against the immutable version directory before the GitHub workflow publishes the same files at:
 
 `https://github.com/ant0nX/argos-distribution/releases/download/stable-v<version>/<asset>`
 
