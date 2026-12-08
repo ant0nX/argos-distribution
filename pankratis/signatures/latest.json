@@ -1,0 +1,37 @@
+{
+  "app_updatable_ids": 282,
+  "app_updatable_rule_variants": 518,
+  "app_updatable_source_sha256": "b525b3b2cd15cf31e456d2b9fb2a2678f432cd86cb0caba6f91b3c5798a5219c",
+  "artifact_type": "unified_runtime_signatures",
+  "assets": {
+    "argos-signatures-argdom3.bin": {
+      "bytes": 3086233,
+      "role": "Unsigned six-section source bundle; taxonomy v7, 282 App Updatable IDs",
+      "sha256": "b120bf89b26e60b354ccef31bd35ad281a9e2af6e500abfb9e1538c9ea448b2b"
+    }
+  },
+  "build_number": 8,
+  "channel": "candidate",
+  "compatibility": "pankratis-argospk1-argdom3-app-ips-v1",
+  "container_format": "ARGOSPK1",
+  "domain_count": 300635,
+  "domains_format": "ARGDOM3",
+  "domains_fsst": true,
+  "first_party_ips": {
+    "core_reference_only": 16,
+    "evaluation_excluded": 13,
+    "signed_native_importer_qualified": false,
+    "updatable_source_only": 204
+  },
+  "github_release_url": "https://github.com/ant0nX/argos-distribution/releases/tag/pankratis-signatures-v2026.12.07.1-b8",
+  "previous_bundle_sha256": "ffa8344ef3dfae0e55e1319a982d9747284d9fc071cd17c74f0a3b37cb5bcd46",
+  "product": "argos-pankratis",
+  "production_importable": false,
+  "release_state": "UNSIGNED_RUNTIME_CANDIDATE_NOT_QUALIFIED",
+  "repository": "ant0nX/argos-distribution",
+  "runtime_rules_format": "APP_RULE_V1,IPS_RULE_V1",
+  "schema": "ARGOS-GITHUB-SIGNATURE-RELEASE-2",
+  "signed": false,
+  "tag": "pankratis-signatures-v2026.12.07.1-b8",
+  "version": "2026.12.07.1"
+}
