@@ -1,0 +1,10 @@
+{
+  "schema": "pankratis-candidate-publish-request-v1",
+  "product": "argos-pankratis",
+  "channel": "candidate",
+  "version_build": "2026.12.07.1-b8",
+  "source_tag": "signatures-v2026.12.07.1-b8",
+  "manifest_sha256": "068bd13b6a634c579554e0e2ef876d97eab2bbbdb47ee04d2c87813e85b2c078",
+  "artifact_sha256": "b120bf89b26e60b354ccef31bd35ad281a9e2af6e500abfb9e1538c9ea448b2b",
+  "artifact_bytes": 3086233
+}
