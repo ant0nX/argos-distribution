@@ -1,0 +1,93 @@
+{
+  "activation_eligible": false,
+  "artifacts": {
+    "application-identity-map.json": {
+      "bytes": 19696,
+      "compatibility": {
+        "catalog_sha256": "e59ac37b6e9064e7f24eaf32e956f03449f562ccc324f7a921ab2f6c0951c300",
+        "format": "argos-application-identity-map-v1",
+        "usage": "application_service_context"
+      },
+      "record_count": 53,
+      "role": "application_identity_map",
+      "sha256": "7c5a4647c488f3a4b85c12936d47f00935db5b2f40c490b64dc032cce0e22dea",
+      "url": "https://github.com/ant0nX/argos-distribution/releases/download/stable-v2026.12.09.1/application-identity-map.json"
+    },
+    "argos-application-dns.argosig2": {
+      "bytes": 265679,
+      "compatibility": {
+        "channel": "stable",
+        "format": "ARGOSIG2",
+        "format_version": 4,
+        "os_identity_vote": false,
+        "process_identity_vote": false,
+        "usage": "context_only"
+      },
+      "record_count": 6866,
+      "role": "application_dns_context",
+      "sha256": "e59ac37b6e9064e7f24eaf32e956f03449f562ccc324f7a921ab2f6c0951c300",
+      "url": "https://github.com/ant0nX/argos-distribution/releases/download/stable-v2026.12.09.1/argos-application-dns.argosig2"
+    },
+    "argos-domain-categories.bin": {
+      "bytes": 1261488,
+      "compatibility": {
+        "format": "ARGDOM3",
+        "format_version": 3,
+        "usage": "category_context"
+      },
+      "record_count": 174879,
+      "role": "domain_category_context",
+      "sha256": "9ba6ad0b238568cfe1edcf6747204bb67bd16f4611974c2ff6081e56ce9a356d",
+      "url": "https://github.com/ant0nX/argos-distribution/releases/download/stable-v2026.12.09.1/argos-domain-categories.bin"
+    },
+    "argos-ja4-context.argosig2": {
+      "bytes": 39712,
+      "compatibility": {
+        "channel": "stable",
+        "exclusive_client_identity": false,
+        "format": "ARGOSIG2",
+        "format_version": 4,
+        "os_identity_vote": false,
+        "usage": "evaluation_only"
+      },
+      "record_count": 15,
+      "role": "ja4_client_context",
+      "sha256": "6fae9408d0139e1fb3e139edfc94091b76d7d009bad675cda606b644d27dddca",
+      "url": "https://github.com/ant0nX/argos-distribution/releases/download/stable-v2026.12.09.1/argos-ja4-context.argosig2"
+    },
+    "argos-signatures-primary.argosig2": {
+      "bytes": 800077,
+      "compatibility": {
+        "channel": "stable",
+        "format": "ARGOSIG2",
+        "format_version": 4,
+        "mixed_generation_allowed": false,
+        "structured_producer_contract": {
+          "contract_id": "argos-sniffer-evidence",
+          "schema_max": 6,
+          "schema_min": 6
+        }
+      },
+      "record_count": 35226,
+      "role": "primary_signature_catalog",
+      "sha256": "7f177193f25ffab241047763b009259bca005e53f1c079523e20f0f3802fa2c6",
+      "url": "https://github.com/ant0nX/argos-distribution/releases/download/stable-v2026.12.09.1/argos-signatures-primary.argosig2"
+    }
+  },
+  "atomic": true,
+  "authenticity": {
+    "activation_eligible": false,
+    "asset": "authenticity.json",
+    "policy_id": "argos-artifact-authenticity-v1",
+    "signed": false
+  },
+  "channel": "stable",
+  "checksums_sha256": "0adb26867420cb51d9804fefbf76aa36d466d6de87752bb6f6cff2590d64bae1",
+  "checksums_url": "https://github.com/ant0nX/argos-distribution/releases/download/stable-v2026.12.09.1/SHA256SUMS.txt",
+  "manifest_sha256": "013cab9d24c1c86689e2afb28477b8497938629ed92048b90b2990d4af065f96",
+  "manifest_url": "https://github.com/ant0nX/argos-distribution/releases/download/stable-v2026.12.09.1/stable-release-manifest.json",
+  "release_url": "https://github.com/ant0nX/argos-distribution/releases/tag/stable-v2026.12.09.1",
+  "schema": "argos-stable-latest-v1",
+  "tag": "stable-v2026.12.09.1",
+  "version": "2026.12.09.1"
+}
