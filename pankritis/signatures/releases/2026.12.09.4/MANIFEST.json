@@ -1,0 +1,93 @@
+{
+  "activation": "none",
+  "authority": "argos-official",
+  "channel": "stable",
+  "consumer_compatibility": {
+    "consumer": "argos-pankritis",
+    "runtime_contract": 1,
+    "sniffer_evidence_schema": 6
+  },
+  "deployment_authorized": false,
+  "files": {
+    "application-identity-map.json": {
+      "artifact_schema": "argos-application-identity-map-v1",
+      "product": "argos-pankritis",
+      "sha256": "860087587cf4f05bee30317c07e5acbae9ab58ddeb16e38596654ee882b2996d",
+      "size": 19692
+    },
+    "argos-application-dns.argosig2": {
+      "artifact_schema": "ARGOSIG2/v4",
+      "product": "argos-pankritis",
+      "sha256": "013789f847f34daa157b36fb4747606eb3ad5279b248d906477dbfd1cccb88a9",
+      "size": 265679
+    },
+    "argos-domain-categories.bin": {
+      "artifact_schema": "ARGDOM3/v3",
+      "product": "argos-pankritis",
+      "sha256": "9ba6ad0b238568cfe1edcf6747204bb67bd16f4611974c2ff6081e56ce9a356d",
+      "size": 1261488
+    },
+    "argos-ja4-context.argosig2": {
+      "artifact_schema": "ARGOSIG2/v4",
+      "product": "argos-pankritis",
+      "sha256": "625f1776207a117ca66a9c469abce3f38e0196b10520f2003abf3c2b3e7ce759",
+      "size": 39712
+    },
+    "argos-signatures-primary.argosig2": {
+      "artifact_schema": "ARGOSIG2/v4",
+      "product": "argos-pankritis",
+      "sha256": "ae11281c9e413e07aec9620a330575157c44bd05b2bfbca785e62d2064b71021",
+      "size": 800077
+    }
+  },
+  "historical_rollback_unchanged": true,
+  "no_staging_source": true,
+  "no_testing_source": true,
+  "product": "argos-pankritis",
+  "qualification_sha256": "2e7a7e88e73db591045b42dca9c9f470cc8086b8b70beb6592d2e38e899d97da",
+  "schema_version": 2,
+  "sections": {
+    "core": {
+      "dhcp6_oro.db": 19,
+      "dhcp_prl.db": 76,
+      "dhcp_vci.db": 150,
+      "dns_apps.db": 27487,
+      "dns_signatures.db": 412,
+      "enterprise_services.db": 14,
+      "hostnames.db": 58,
+      "http_ua.db": 201,
+      "industrial_devices.db": 30,
+      "iot_protocols.db": 7,
+      "l7_multicast.db": 194,
+      "lldp_med.db": 26,
+      "oui_light.argso": 0,
+      "port_services.db": 6200,
+      "port_signatures.db": 197,
+      "structured_identity.argsi": 65,
+      "tcp_syn.db": 33,
+      "tcp_synack.db": 22,
+      "threat_rules.argst": 0,
+      "tls_atc1.db": 35,
+      "tripwire_map.argti": 0
+    },
+    "dns_application": {
+      "dns_signatures.db": 6866
+    },
+    "ja4_client": {
+      "tls_ja4_client.db": 15
+    }
+  },
+  "semantic_contract": {
+    "app_identity_map": "exact_stable_dns_catalog_sha256",
+    "core": "evidence-only-qualified-W021-plus-existing-Stable",
+    "dns_application": "context_only_no_os_vote",
+    "domains": "ARGDOM3_categories_separate",
+    "ja4_client": "evaluation_only_no_os_vote"
+  },
+  "signature_channel": "stable",
+  "source_database": "stable/catalogs/2026.12.09.4/stable-source.sqlite3",
+  "source_manifest": "stable/catalogs/2026.12.09.4/source-manifest.json",
+  "source_manifest_sha256": "06cdf2521bb8078669ab282753657d90f6cddf623d49d65d62ecdd87f031e341",
+  "stable_source_sha256": "52c0a76aaf3f6d21ddb717c2f30395df3a21af0b96488ca21f61f2543e71a9ee",
+  "version": "2026.12.09.4"
+}
