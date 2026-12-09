@@ -258,7 +258,10 @@ jobs:
           PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A "$ns/latest.json" "$ns/latest.json.minisig"
+          git add "$ns/latest.json"
+          if test -e "$ns/latest.json.minisig" || git ls-files --error-unmatch "$ns/latest.json.minisig" >/dev/null 2>&1; then
+            git add -A -- "$ns/latest.json.minisig"
+          fi
           if ! git diff --cached --quiet; then
             git commit -m "pankritis: advance Stable discovery to $version ($profile)"
             git push origin HEAD:main
