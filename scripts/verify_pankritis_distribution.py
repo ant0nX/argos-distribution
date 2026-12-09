@@ -105,5 +105,3 @@ def main():
  require(json_load(a.request.read_bytes())==expected,"publish request mismatch")
  print("PANKRITIS_DISTRIBUTION_VERIFY_PASS",a.profile,a.version,len(data))
 if __name__=="__main__":main()
-
-[executed on device: argos-remote (44913c0e-f900-4710-8530-4a63cc18c897)]
