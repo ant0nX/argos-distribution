@@ -11,7 +11,8 @@ FILES=("argos-signatures-primary.argosig2","argos-application-dns.argosig2","arg
 SCHEMAS=dict(zip(FILES,("ARGOSIG2/v4","ARGOSIG2/v4","ARGOSIG2/v4","ARGDOM3/v3","argos-application-identity-map-v1")))
 COMPAT={"consumer":PRODUCT,"runtime_contract":1,"sniffer_evidence_schema":6}
 SIGNED=("MANIFEST.json",*FILES[:3],"latest.json")
-ASSETS=set(FILES)|{"MANIFEST.json","SHA256SUMS","latest.json"}|{n+".minisig" for n in SIGNED}
+LAB_ASSETS=set(FILES)|{"MANIFEST.json","SHA256SUMS","latest.json"}
+ASSETS=LAB_ASSETS|{n+".minisig" for n in SIGNED}
 def sha(b):return hashlib.sha256(b).hexdigest()
 def json_load(b):
  def unique(pairs):
@@ -67,11 +68,42 @@ def verify(root,key,pin,version):
  require(mp.get("version")==version and mp.get("channel")=="stable" and mp.get("catalog_sha256")==sha(data[FILES[1]]) and mp.get("identity_vote") is False,"map binding mismatch")
  require(data[FILES[3]][:8]==b"ARGDOM3\0","domain format")
  return m,data
+def verify_lab(root,version):
+ require(VERSION.fullmatch(version),"invalid version")
+ require({p.name for p in root.iterdir()}==LAB_ASSETS and all(p.is_file() and not p.is_symlink() for p in root.iterdir()),"unexpected LAB asset set")
+ data={n:(root/n).read_bytes() for n in LAB_ASSETS}
+ m=json_load(data["MANIFEST.json"]);latest=json_load(data["latest.json"])
+ require(latest=={"product":PRODUCT,"channel":"stable","version":version,"manifest_sha256":sha(data["MANIFEST.json"])},"wrong discovery product, version or hash")
+ require(m.get("product")==PRODUCT and m.get("version")==version and m.get("schema_version")==2 and type(m["schema_version"]) is int and m.get("channel")==m.get("signature_channel")=="stable" and m.get("authority")=="argos-official","wrong manifest product/channel/schema")
+ require(m.get("consumer_compatibility")==COMPAT and all(type(m["consumer_compatibility"][k]) is type(v) for k,v in COMPAT.items()),"unsupported consumer compatibility")
+ require(type(m.get("deployment_authorized")) is bool and isinstance(m.get("activation"),str),"invalid LAB activation metadata")
+ require(m.get("no_staging_source") is True and m.get("no_testing_source") is True and m.get("source_database")==f"stable/catalogs/{version}/stable-source.sqlite3" and HEX.fullmatch(m.get("stable_source_sha256","")) and HEX.fullmatch(m.get("source_manifest_sha256","")) and HEX.fullmatch(m.get("qualification_sha256","")),"invalid stable lineage")
+ require(m.get("semantic_contract",{}).get("dns_application")=="context_only_no_os_vote" and m["semantic_contract"].get("ja4_client")=="evaluation_only_no_os_vote" and m["semantic_contract"].get("app_identity_map")=="exact_stable_dns_catalog_sha256","invalid semantics")
+ require(set(m["files"])==set(FILES),"unexpected manifest files")
+ for n in FILES:
+  f=m["files"][n]
+  require(f.get("product")==PRODUCT and f.get("artifact_schema")==SCHEMAS[n] and type(f.get("size")) is int and f["size"]==len(data[n]) and f.get("sha256")==sha(data[n]),"foreign or damaged artifact: "+n)
+ rows=data["SHA256SUMS"].decode("ascii").splitlines()
+ require(len(rows)==len(FILES) and set(rows)=={sha(data[n])+"  "+n for n in FILES},"checksum mismatch")
+ mp=json_load(data[FILES[4]])
+ require(mp.get("version")==version and mp.get("channel")=="stable" and mp.get("catalog_sha256")==sha(data[FILES[1]]) and mp.get("identity_vote") is False,"map binding mismatch")
+ require(data[FILES[3]][:8]==b"ARGDOM3\0","domain format")
+ return m,data
+
+def request_lab(version,m,data):
+ return {"schema":"argos-pankritis-lab-stable-publish-request-v1","profile":"lab","product":PRODUCT,"channel":"stable","version":version,"tag":"pankritis-signatures-v"+version,"manifest_sha256":sha(data["MANIFEST.json"]),"stable_source_sha256":m["stable_source_sha256"],"assets":{n:sha(b) for n,b in sorted(data.items())},"no_staging":True,"no_testing":True,"deployment":False}
+
 def request(version,m,data):
  return {"schema":"argos-pankritis-stable-publish-request-v2","product":PRODUCT,"channel":"stable","version":version,"tag":"pankritis-signatures-v"+version,"stable_source_sha256":m["stable_source_sha256"],"assets":{n:sha(b) for n,b in sorted(data.items())},"no_staging":True,"no_testing":True,"deployment":False}
 def main():
- p=argparse.ArgumentParser();p.add_argument("--release-dir",type=Path,required=True);p.add_argument("--version",required=True);p.add_argument("--key",type=Path,required=True);p.add_argument("--key-sha256",required=True);p.add_argument("--request",type=Path,required=True)
- a=p.parse_args();m,data=verify(a.release_dir,a.key.read_bytes(),a.key_sha256,a.version)
- require(json_load(a.request.read_bytes())==request(a.version,m,data),"publish request mismatch")
- print("PANKRITIS_SIGNED_DISTRIBUTION_VERIFY_PASS",a.version,len(data))
+ p=argparse.ArgumentParser();p.add_argument("--release-dir",type=Path,required=True);p.add_argument("--version",required=True);p.add_argument("--profile",choices=("lab","production"),default="production");p.add_argument("--key",type=Path);p.add_argument("--key-sha256");p.add_argument("--request",type=Path,required=True)
+ a=p.parse_args()
+ if a.profile=="lab":
+  m,data=verify_lab(a.release_dir,a.version);expected=request_lab(a.version,m,data)
+ else:
+  require(a.key is not None and a.key_sha256,"production key pin required");m,data=verify(a.release_dir,a.key.read_bytes(),a.key_sha256,a.version);expected=request(a.version,m,data)
+ require(json_load(a.request.read_bytes())==expected,"publish request mismatch")
+ print("PANKRITIS_DISTRIBUTION_VERIFY_PASS",a.profile,a.version,len(data))
 if __name__=="__main__":main()
+
+[executed on device: argos-remote (44913c0e-f900-4710-8530-4a63cc18c897)]
