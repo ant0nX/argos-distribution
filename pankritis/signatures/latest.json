@@ -1,6 +1,6 @@
 {
   "channel": "stable",
-  "manifest_sha256": "bda1575b11d0b0338c4d0baa20992a567a99466377dee70a299d26070dfceea8",
+  "manifest_sha256": "bbb0f6f990a4e3a7009bcf1df65d99e6f94a5bd158fa11180b3fe7b2a88d5792",
   "product": "argos-pankritis",
-  "version": "2026.12.09.3"
+  "version": "2026.12.09.4"
 }
