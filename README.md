@@ -34,3 +34,7 @@ The same source must not be treated as independent corroboration when mirrored b
 Third-party IOC bodies, rule bundles and signatures are **not mirrored or repackaged** here. Fetching, parsing, rights verification, publication and enforcement must remain separate from displaying a candidate. See each provider's latest terms and attribution requirements.
 
 For the future signed metadata registry, consult the Pankratis [public registry design](https://gitlab.com/antoni0s-group/argos-pankratis/-/blob/main/docs/specs/PUBLIC-THREAT-FEED-REGISTRY.md).
+
+## Pankratis GeoIP / ASN data
+
+- [DB-IP Lite 2026-12 compact artifact](pankratis/geo/2026-12/manifest.json): separate IPv4 and IPv6 gzip-compressed Pankratis range indexes, with pinned source metadata, decoded/compressed digests and validity window. IP Geolocation by [DB-IP](https://db-ip.com), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Country and ASN ranges are merged and encoded in the existing Pankratis binary format. This is a versioned data artifact only, not a signature release, automatic activation, or a maliciousness verdict.

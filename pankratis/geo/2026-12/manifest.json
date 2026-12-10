@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "release": "2026-12",
+  "format": "existing Pankratis GeoRangeIndex binary (gzip transport)",
+  "valid_from_unix": 1796428800,
+  "expires_at_unix": 1799107200,
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "IP Geolocation by DB-IP, https://db-ip.com",
+  "modifications": "Merged country and ASN range change-points; compact binary per address family; deterministic gzip compression. No provider CSV text distributed.",
+  "source_catalog": [
+    {
+      "release": "2026-12",
+      "kind": "asn",
+      "url": "https://download.db-ip.com/free/dbip-asn-lite-2026-12.csv.gz",
+      "decoded_sha256": "c11cbfb6425e145282381000e6800a49eacd09ea51a5db09857525c0ef8397f5",
+      "rows": 489858,
+      "compressed_bytes": 7207610,
+      "valid_from_unix": 1796428800,
+      "expires_at_unix": 1799107200,
+      "usage": "context_only",
+      "attribution": "IP Geolocation by DB-IP, https://db-ip.com, CC BY 4.0"
+    },
+    {
+      "release": "2026-12",
+      "kind": "country",
+      "url": "https://download.db-ip.com/free/dbip-country-lite-2026-12.csv.gz",
+      "decoded_sha256": "e6737dffa9fa0b5586ae25ccfebfd8fcc3d81bcc85e842735d414495a1c50fa0",
+      "rows": 711243,
+      "compressed_bytes": 4507360,
+      "valid_from_unix": 1796428800,
+      "expires_at_unix": 1799107200,
+      "usage": "context_only",
+      "attribution": "IP Geolocation by DB-IP, https://db-ip.com, CC BY 4.0"
+    }
+  ],
+  "families": {
+    "4": {
+      "filename": "geo4.bin.gz",
+      "records": 640293,
+      "payload_bytes": 6402930,
+      "decoded_bytes": 6403058,
+      "decoded_sha256": "4a686ffe1a09b4631f1d6a03815195c4e8ebadb722ce17e5daa95b64be91128c",
+      "bytes": 2707598,
+      "sha256": "3e927868de759e901520024bacb7f3afcb81a10d40f7ddf50a3e7d96d2279f0e"
+    },
+    "6": {
+      "filename": "geo6.bin.gz",
+      "records": 404922,
+      "payload_bytes": 8908284,
+      "decoded_bytes": 8908412,
+      "decoded_sha256": "0a7eff9347b909ca78ddffc45feed8d1d87a9ae1485cd15b5d42baa44dd8a75e",
+      "bytes": 1508122,
+      "sha256": "b0b1135a7b4bde4734c3c40fc199ebd76c01ddfc4b42bcb174036b9586ce0ee0"
+    }
+  }
+}
