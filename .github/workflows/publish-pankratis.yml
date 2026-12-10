@@ -23,10 +23,14 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       REQUEST_VERSION: ${{ inputs.version }}
       EVENT_BEFORE: ${{ github.event.before }}
+      PANKRATIS_MINISIGN_PUBLIC_KEY: ${{ vars.PANKRATIS_MINISIGN_PUBLIC_KEY }}
+      PANKRATIS_MINISIGN_FINGERPRINT: ${{ vars.PANKRATIS_MINISIGN_FINGERPRINT }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Install existing Minisign verifier
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends minisign
       - name: Select approved request and publish isolated candidate
         shell: bash
         run: |
