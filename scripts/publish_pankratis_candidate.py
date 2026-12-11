@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Publish Pankratis ARGOSPK1 candidates from pinned, existing legacy releases.
+"""Publish isolated Pankratis ARGOSPK1 candidates from approved requests.
 
-No Pankritis signing keys or new PAT. GitHub Actions owns release and pointer writes.
-Never modify legacy releases or catalogs. A request is the explicit promotion input.
+Legacy B8 requests are unchanged. Signed seven-section requests use exact
+protected-CI draft assets and independent public trust pins. GitHub Actions
+owns final release and pointer writes; no signing key is used here.
 """
 import argparse
+import base64
 import hashlib
 import json
 import os
@@ -26,6 +28,9 @@ VERSION = re.compile(r"[0-9]{4}\.[0-9]{2}\.[0-9]{2}\.[0-9]+-b[0-9]+\Z")
 HEX = re.compile(r"[0-9a-f]{64}\Z")
 SCHEMA = "ARGOS-GITHUB-SIGNATURE-RELEASE-2"
 COMPAT = "pankratis-argospk1-argdom3-app-ips-v1"
+SIGNED_COMPAT = "pankratis-argospk1-argdom3-app-ips-dnsfd2-v1"
+SIGNED_REQUEST = "pankratis-signed-candidate-publish-request-v2"
+SIGNATURE = NAME + ".minisig"
 
 
 def require(condition, reason):
@@ -100,6 +105,75 @@ def prepare(version, request, fetch=download):
                  SUMS: (sha(blob) + "  " + NAME + "\n" + sha(manifest) + "  " + MANIFEST + "\n").encode()}
 
 
+
+def read_signed_assets(tag):
+    matches = [r for r in releases() if r["tag_name"] == tag]
+    require(len(matches) == 1, "signed candidate draft missing or ambiguous")
+    r = matches[0]
+    validate_release(r, tag)
+    rows = gh(f"repos/{REPO}/releases/{r['id']}/assets?per_page=100")
+    bounds = {NAME: MAX, SIGNATURE: 4096, MANIFEST: 65536, SUMS: 65536}
+    require(len(rows) == len(bounds) and {a["name"] for a in rows} == set(bounds), "signed asset inventory mismatch")
+    files = {}
+    for a in rows:
+        name = a["name"]
+        require(type(a["size"]) is int and 0 < a["size"] <= bounds[name] and a["state"] == "uploaded", "signed asset bounds/state")
+        raw = subprocess.check_output(["gh", "api", "-H", "Accept: application/octet-stream", f"repos/{REPO}/releases/assets/{a['id']}"])
+        require(len(raw) == a["size"] and a.get("digest") == "sha256:" + sha(raw), "signed asset download mismatch")
+        files[name] = raw
+    return files
+
+
+def verify_minisign(blob, signature, key, fingerprint):
+    pub = base64.b64decode(key, validate=True)
+    require(len(pub) == 42 and pub[:2] == b"Ed" and base64.b64encode(pub).decode() == key and sha(key.encode("ascii")) == fingerprint, "independent publisher pin mismatch")
+    require(0 < len(signature) <= 4096 and b"\r" not in signature, "signature bounds")
+    lines = signature.removesuffix(b"\n").split(b"\n")
+    require(len(lines) == 4 and lines[0].startswith(b"untrusted comment: ") and lines[2].startswith(b"trusted comment: ") and lines[2].endswith(b"\tprehashed"), "W019 signature comment/format")
+    first, second = (base64.b64decode(lines[i], validate=True) for i in (1, 3))
+    require(len(first) == 74 and first[:2] == b"ED" and first[2:10] == pub[2:10] and len(second) == 64 and base64.b64encode(first) == lines[1] and base64.b64encode(second) == lines[3], "W019 signature algorithm/key")
+    with tempfile.TemporaryDirectory() as d:
+        binary, sig = Path(d) / NAME, Path(d) / SIGNATURE
+        binary.write_bytes(blob); sig.write_bytes(signature)
+        subprocess.run(["minisign", "-V", "-q", "-P", key, "-m", str(binary), "-x", str(sig)], check=True, stdout=subprocess.DEVNULL, stdin=subprocess.DEVNULL)
+
+
+def prepare_signed(version, request, fetch=read_signed_assets, key=None, fingerprint=None):
+    require(VERSION.fullmatch(version), "invalid version-build")
+    v, b = version.rsplit("-b", 1)
+    tag = "pankratis-signatures-v" + version
+    require(set(request) == {"schema", "product", "channel", "version_build", "manifest_sha256", "artifact_sha256", "artifact_bytes", "signature_sha256", "signature_bytes", "publisher_fingerprint_sha256"}, "unexpected signed request fields")
+    require(request["schema"] == SIGNED_REQUEST and request["product"] == "argos-pankratis" and request["channel"] == "candidate" and request["version_build"] == version, "invalid signed request identity")
+    require(all(HEX.fullmatch(request[k]) for k in ("manifest_sha256", "artifact_sha256", "signature_sha256", "publisher_fingerprint_sha256")) and type(request["artifact_bytes"]) is int and 12 < request["artifact_bytes"] <= MAX and type(request["signature_bytes"]) is int and 0 < request["signature_bytes"] <= 4096, "invalid signed request pins")
+    key = key if key is not None else os.environ.get("PANKRATIS_MINISIGN_PUBLIC_KEY", "")
+    fingerprint = fingerprint if fingerprint is not None else os.environ.get("PANKRATIS_MINISIGN_FINGERPRINT", "")
+    require(HEX.fullmatch(fingerprint) and fingerprint == request["publisher_fingerprint_sha256"], "publisher not independently enrolled")
+    files = fetch(tag)
+    require(set(files) == {NAME, SIGNATURE, MANIFEST, SUMS}, "signed assets missing or unexpected")
+    raw, sig, manifest = files[NAME], files[SIGNATURE], files[MANIFEST]
+    require(len(raw) == request["artifact_bytes"] and sha(raw) == request["artifact_sha256"] and len(sig) == request["signature_bytes"] and sha(sig) == request["signature_sha256"] and 0 < len(manifest) <= 65536 and sha(manifest) == request["manifest_sha256"], "signed request asset mismatch")
+    verify_minisign(raw, sig, key, fingerprint)
+    m = decode(manifest)
+    require(all(m.get(k) == val for k, val in {"schema": SCHEMA, "repository": REPO, "product": "argos-pankratis", "channel": "candidate", "artifact_type": "unified_runtime_signatures", "compatibility": SIGNED_COMPAT, "tag": tag, "version": v, "container_format": "ARGOSPK1", "domains_format": "ARGDOM3", "runtime_rules_format": "APP_RULE_V1,IPS_RULE_V1", "dns_service_associations_format": "DNSFD2"}.items()) and type(m.get("build_number")) is int and str(m["build_number"]) == b and m.get("signed") is True and m.get("production_importable") is False, "signed manifest contract")
+    require(m.get("publisher") == {"format": "minisign", "algorithm": "Ed25519-BLAKE2b-512", "fingerprint_sha256": fingerprint, "signature_asset": SIGNATURE}, "signed manifest publisher mismatch")
+    require(set(m["assets"]) == {NAME, SIGNATURE} and all(m["assets"][n]["bytes"] == len(files[n]) and m["assets"][n]["sha256"] == sha(files[n]) for n in (NAME, SIGNATURE)), "manifest asset mismatch")
+    require(files[SUMS] == "".join(f"{sha(files[n])}  {n}\n" for n in (NAME, SIGNATURE, MANIFEST)).encode(), "signed checksums mismatch")
+    require(raw[:8] == b"ARGOSPK1", "signed container magic")
+    size = int.from_bytes(raw[8:12], "little")
+    require(0 < size <= 65536 and 12 + size < len(raw), "signed container header bounds")
+    h = decode(raw[12:12+size])
+    require(all(h.get(k) == val for k, val in {"format": "ARGOSPK1", "product": "argos-pankratis", "channel": "candidate", "compatibility": SIGNED_COMPAT, "version": v, "revision": v, "build_number": int(b), "section_count": 7, "dns_service_associations_format": "DNSFD2", "dns_service_associations_role": "SERVICE_ASSOCIATION_NOT_APP_IDENTITY", "dns_service_associations_provenance_sha256": m.get("dns_service_associations_provenance_sha256")}.items()), "authenticated container identity mismatch")
+    require(HEX.fullmatch(h["dns_service_associations_provenance_sha256"]) and [r["name"] for r in h["sections"]] == ["first-party-sqlite", "domains", "oui-light", "port-services", "application-rules", "ips-rules", "dns-service-associations"], "signed section layout")
+    offset = 0
+    for row in h["sections"]:
+        require(type(row["bytes"]) is int and row["bytes"] > 0 and row["offset"] == offset, "signed section bounds")
+        part = raw[12+size+offset:12+size+offset+row["bytes"]]
+        require(len(part) == row["bytes"] and sha(part) == row["sha256"], "signed section integrity")
+        offset += row["bytes"]
+    require(12+size+offset == len(raw) and part[:10] == b"DNSFD2\0\0\x02\x01", "signed trailing bytes or DNSFD2 kind")
+    return tag, files
+
+
 def gh(*args, data=None):
     cmd = ["gh", "api", *args]
     if data is not None:
@@ -125,8 +199,10 @@ def version_tuple(tag):
 
 def validate_pointer(existing, new):
     require(existing.get("schema") == SCHEMA and existing.get("product") == "argos-pankratis"
-            and existing.get("channel") == "candidate" and existing.get("compatibility") == COMPAT
+            and existing.get("channel") == "candidate" and existing.get("compatibility") in (COMPAT, SIGNED_COMPAT)
             and existing.get("artifact_type") == "unified_runtime_signatures", "foreign existing pointer")
+    require(new.get("compatibility") in (COMPAT, SIGNED_COMPAT), "foreign new pointer")
+    require(existing.get("compatibility") != SIGNED_COMPAT or new.get("compatibility") == SIGNED_COMPAT, "refusing signed-to-legacy downgrade")
     old_v, new_v = version_tuple(existing["tag"]), version_tuple(new["tag"])
     require(old_v <= new_v, "refusing latest rollback")
     require(old_v != new_v or existing == new, "immutable pointer drift")
@@ -139,6 +215,9 @@ def git(*args):
 def publish(version, request_raw, tag, assets):
     require(os.environ.get("GITHUB_REPOSITORY") == REPO and os.environ.get("GITHUB_REF") == "refs/heads/main"
             and os.environ.get("GITHUB_ACTIONS") == "true" and bool(os.environ.get("GH_TOKEN")), "not authorized GitHub Actions main execution")
+    latest = NS / "latest.json"
+    if latest.exists():
+        validate_pointer(decode(latest.read_bytes()), decode(assets[MANIFEST]))
     matches = [r for r in releases() if r["tag_name"] == tag]
     require(len(matches) <= 1, "duplicate release")
     if matches:
@@ -215,7 +294,9 @@ def main():
     a = p.parse_args()
     require(VERSION.fullmatch(a.request_version), "invalid version-build")
     raw = (NS / "publish-requests" / (a.request_version + ".json")).read_bytes()
-    tag, assets = prepare(a.request_version, decode(raw))
+    request = decode(raw)
+    tag, assets = (prepare_signed(a.request_version, request) if request.get("schema") == SIGNED_REQUEST
+                   else prepare(a.request_version, request))
     print("PANKRATIS_CANDIDATE_PREPARE_PASS", tag, sha(assets[NAME]), sha(assets[MANIFEST]), flush=True)
     if a.publish:
         publish(a.request_version, raw, tag, assets)
