@@ -1,0 +1,23 @@
+{
+  "assets": {
+    "MANIFEST.json": "640ef6887dc3a6dbae7801ed9de18be239c6495280b24242007c4e272c59d50b",
+    "SHA256SUMS": "11becda608b25ac4927f8578a4341e4b9a496485f35d9ac037a4fadc48d8af45",
+    "application-identity-map.json": "be2564f570aa43570d12b1463d1e3286666a16e168e9a724be928e6713a8299b",
+    "argos-application-dns.argosig2": "c1028249842dfc0100dec34edd3df70e36aa8e62e66f5f578186f4458bc3b067",
+    "argos-domain-categories.bin": "f23ca55abaaf44b8282783c9cf1d57c2ab279337a72027709184191533fe7e28",
+    "argos-ja4-context.argosig2": "aa1e54db6cfda65cd6d95bf7eb723ddec6ef1712f24b6fef3ead49532b29547c",
+    "argos-signatures-primary.argosig2": "42aea066e939dfff351e78452cac3a22312bc824da1036efa0c317c1005f45f1",
+    "latest.json": "1b0fe25727afdabb2da12876012521500da545f76322868bb0dd19459b16b77e"
+  },
+  "channel": "stable",
+  "deployment": false,
+  "manifest_sha256": "640ef6887dc3a6dbae7801ed9de18be239c6495280b24242007c4e272c59d50b",
+  "no_staging": true,
+  "no_testing": true,
+  "product": "argos-pankritis",
+  "profile": "lab",
+  "schema": "argos-pankritis-lab-stable-publish-request-v1",
+  "stable_source_sha256": "9cebb13c4b31163cf4340845f85f45d3ba133cb463ba8d00d022cccd48aa7a9a",
+  "tag": "pankritis-signatures-v2026.12.11.1",
+  "version": "2026.12.11.1"
+}
