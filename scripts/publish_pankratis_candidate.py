@@ -29,6 +29,11 @@ HEX = re.compile(r"[0-9a-f]{64}\Z")
 SCHEMA = "ARGOS-GITHUB-SIGNATURE-RELEASE-2"
 COMPAT = "pankratis-argospk1-argdom3-app-ips-v1"
 SIGNED_COMPAT = "pankratis-argospk1-argdom3-app-ips-dnsfd2-v1"
+SIGNED_FORMATS = {
+    "ARGDOM3": (SIGNED_COMPAT, NAME),
+    "ARGDOM4": ("pankratis-argospk1-argdom4-app-ips-dnsfd2-v1", "argos-signatures-argdom4.bin"),
+}
+SIGNED_COMPATS = tuple(c for c, _ in SIGNED_FORMATS.values())
 SIGNED_REQUEST = "pankratis-signed-candidate-publish-request-v2"
 SIGNATURE = NAME + ".minisig"
 
@@ -112,7 +117,12 @@ def read_signed_assets(tag):
     r = matches[0]
     validate_release(r, tag)
     rows = gh(f"repos/{REPO}/releases/{r['id']}/assets?per_page=100")
-    bounds = {NAME: MAX, SIGNATURE: 4096, MANIFEST: 65536, SUMS: 65536}
+    names = {a["name"] for a in rows}
+    choices = [name for _, name in SIGNED_FORMATS.values()
+               if names == {name, name + ".minisig", MANIFEST, SUMS}]
+    require(len(choices) == 1, "signed asset inventory mismatch")
+    selected = choices[0]
+    bounds = {selected: MAX, selected + ".minisig": 4096, MANIFEST: 65536, SUMS: 65536}
     require(len(rows) == len(bounds) and {a["name"] for a in rows} == set(bounds), "signed asset inventory mismatch")
     files = {}
     for a in rows:
@@ -149,26 +159,33 @@ def prepare_signed(version, request, fetch=read_signed_assets, key=None, fingerp
     fingerprint = fingerprint if fingerprint is not None else os.environ.get("PANKRATIS_MINISIGN_FINGERPRINT", "")
     require(HEX.fullmatch(fingerprint) and fingerprint == request["publisher_fingerprint_sha256"], "publisher not independently enrolled")
     files = fetch(tag)
-    require(set(files) == {NAME, SIGNATURE, MANIFEST, SUMS}, "signed assets missing or unexpected")
-    raw, sig, manifest = files[NAME], files[SIGNATURE], files[MANIFEST]
+    require(MANIFEST in files and 0 < len(files[MANIFEST]) <= 65536, "signed manifest missing or oversized")
+    m = decode(files[MANIFEST])
+    require(m.get("domains_format") in SIGNED_FORMATS, "unsupported domains format")
+    compat, name = SIGNED_FORMATS[m["domains_format"]]
+    signature = name + ".minisig"
+    require(set(files) == {name, signature, MANIFEST, SUMS}, "signed assets missing or unexpected")
+    raw, sig, manifest = files[name], files[signature], files[MANIFEST]
     require(len(raw) == request["artifact_bytes"] and sha(raw) == request["artifact_sha256"] and len(sig) == request["signature_bytes"] and sha(sig) == request["signature_sha256"] and 0 < len(manifest) <= 65536 and sha(manifest) == request["manifest_sha256"], "signed request asset mismatch")
     verify_minisign(raw, sig, key, fingerprint)
     m = decode(manifest)
-    require(all(m.get(k) == val for k, val in {"schema": SCHEMA, "repository": REPO, "product": "argos-pankratis", "channel": "candidate", "artifact_type": "unified_runtime_signatures", "compatibility": SIGNED_COMPAT, "tag": tag, "version": v, "container_format": "ARGOSPK1", "domains_format": "ARGDOM3", "runtime_rules_format": "APP_RULE_V1,IPS_RULE_V1", "dns_service_associations_format": "DNSFD2"}.items()) and type(m.get("build_number")) is int and str(m["build_number"]) == b and m.get("signed") is True and m.get("production_importable") is False, "signed manifest contract")
-    require(m.get("publisher") == {"format": "minisign", "algorithm": "Ed25519-BLAKE2b-512", "fingerprint_sha256": fingerprint, "signature_asset": SIGNATURE}, "signed manifest publisher mismatch")
-    require(set(m["assets"]) == {NAME, SIGNATURE} and all(m["assets"][n]["bytes"] == len(files[n]) and m["assets"][n]["sha256"] == sha(files[n]) for n in (NAME, SIGNATURE)), "manifest asset mismatch")
-    require(files[SUMS] == "".join(f"{sha(files[n])}  {n}\n" for n in (NAME, SIGNATURE, MANIFEST)).encode(), "signed checksums mismatch")
+    require(all(m.get(k) == val for k, val in {"schema": SCHEMA, "repository": REPO, "product": "argos-pankratis", "channel": "candidate", "artifact_type": "unified_runtime_signatures", "compatibility": compat, "tag": tag, "version": v, "container_format": "ARGOSPK1", "domains_format": m["domains_format"], "runtime_rules_format": "APP_RULE_V1,IPS_RULE_V1", "dns_service_associations_format": "DNSFD2"}.items()) and type(m.get("build_number")) is int and str(m["build_number"]) == b and m.get("signed") is True and m.get("production_importable") is False, "signed manifest contract")
+    require(m.get("publisher") == {"format": "minisign", "algorithm": "Ed25519-BLAKE2b-512", "fingerprint_sha256": fingerprint, "signature_asset": signature}, "signed manifest publisher mismatch")
+    require(set(m["assets"]) == {name, signature} and all(m["assets"][n]["bytes"] == len(files[n]) and m["assets"][n]["sha256"] == sha(files[n]) for n in (name, signature)), "manifest asset mismatch")
+    require(files[SUMS] == "".join(f"{sha(files[n])}  {n}\n" for n in (name, signature, MANIFEST)).encode(), "signed checksums mismatch")
     require(raw[:8] == b"ARGOSPK1", "signed container magic")
     size = int.from_bytes(raw[8:12], "little")
     require(0 < size <= 65536 and 12 + size < len(raw), "signed container header bounds")
     h = decode(raw[12:12+size])
-    require(all(h.get(k) == val for k, val in {"format": "ARGOSPK1", "product": "argos-pankratis", "channel": "candidate", "compatibility": SIGNED_COMPAT, "version": v, "revision": v, "build_number": int(b), "section_count": 7, "dns_service_associations_format": "DNSFD2", "dns_service_associations_role": "SERVICE_ASSOCIATION_NOT_APP_IDENTITY", "dns_service_associations_provenance_sha256": m.get("dns_service_associations_provenance_sha256")}.items()), "authenticated container identity mismatch")
+    require(all(h.get(k) == val for k, val in {"format": "ARGOSPK1", "product": "argos-pankratis", "channel": "candidate", "compatibility": compat, "domains_format": m["domains_format"], "domains_fsst": True, "version": v, "revision": v, "build_number": int(b), "section_count": 7, "dns_service_associations_format": "DNSFD2", "dns_service_associations_role": "SERVICE_ASSOCIATION_NOT_APP_IDENTITY", "dns_service_associations_provenance_sha256": m.get("dns_service_associations_provenance_sha256")}.items()), "authenticated container identity mismatch")
     require(HEX.fullmatch(h["dns_service_associations_provenance_sha256"]) and [r["name"] for r in h["sections"]] == ["first-party-sqlite", "domains", "oui-light", "port-services", "application-rules", "ips-rules", "dns-service-associations"], "signed section layout")
     offset = 0
     for row in h["sections"]:
         require(type(row["bytes"]) is int and row["bytes"] > 0 and row["offset"] == offset, "signed section bounds")
         part = raw[12+size+offset:12+size+offset+row["bytes"]]
         require(len(part) == row["bytes"] and sha(part) == row["sha256"], "signed section integrity")
+        if row["name"] == "domains":
+            require(part[:8] == m["domains_format"].encode("ascii") + b"\0", "signed domain section format mismatch")
         offset += row["bytes"]
     require(12+size+offset == len(raw) and part[:10] == b"DNSFD2\0\0\x02\x01", "signed trailing bytes or DNSFD2 kind")
     return tag, files
@@ -199,10 +216,10 @@ def version_tuple(tag):
 
 def validate_pointer(existing, new):
     require(existing.get("schema") == SCHEMA and existing.get("product") == "argos-pankratis"
-            and existing.get("channel") == "candidate" and existing.get("compatibility") in (COMPAT, SIGNED_COMPAT)
+            and existing.get("channel") == "candidate" and existing.get("compatibility") in (COMPAT, *SIGNED_COMPATS)
             and existing.get("artifact_type") == "unified_runtime_signatures", "foreign existing pointer")
-    require(new.get("compatibility") in (COMPAT, SIGNED_COMPAT), "foreign new pointer")
-    require(existing.get("compatibility") != SIGNED_COMPAT or new.get("compatibility") == SIGNED_COMPAT, "refusing signed-to-legacy downgrade")
+    require(new.get("compatibility") in (COMPAT, *SIGNED_COMPATS), "foreign new pointer")
+    require(existing.get("compatibility") not in SIGNED_COMPATS or (new.get("compatibility") in SIGNED_COMPATS and new.get("signed") is True), "refusing signed-to-legacy downgrade")
     old_v, new_v = version_tuple(existing["tag"]), version_tuple(new["tag"])
     require(old_v <= new_v, "refusing latest rollback")
     require(old_v != new_v or existing == new, "immutable pointer drift")
@@ -254,7 +271,7 @@ def publish(version, request_raw, tag, assets):
     validate_release(r, tag)
     require(not r["draft"], "release still draft")
     for name, raw in assets.items():
-        require(download(tag, name, MAX if name == NAME else 65536) == raw, "public asset mismatch: " + name)
+        require(download(tag, name, MAX if name in {n for _, n in SIGNED_FORMATS.values()} else 65536) == raw, "public asset mismatch: " + name)
         print("PUBLIC_DOWNLOAD_PASS", name, len(raw), sha(raw), flush=True)
     # Rebase pointer commit on current main without force; only one path is staged.
     git("fetch", "origin", "main")
@@ -297,7 +314,9 @@ def main():
     request = decode(raw)
     tag, assets = (prepare_signed(a.request_version, request) if request.get("schema") == SIGNED_REQUEST
                    else prepare(a.request_version, request))
-    print("PANKRATIS_CANDIDATE_PREPARE_PASS", tag, sha(assets[NAME]), sha(assets[MANIFEST]), flush=True)
+    manifest = decode(assets[MANIFEST])
+    name = SIGNED_FORMATS[manifest["domains_format"]][1] if manifest["signed"] else NAME
+    print("PANKRATIS_CANDIDATE_PREPARE_PASS", tag, sha(assets[name]), sha(assets[MANIFEST]), flush=True)
     if a.publish:
         publish(a.request_version, raw, tag, assets)
 
