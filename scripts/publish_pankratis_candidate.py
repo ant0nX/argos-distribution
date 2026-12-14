@@ -225,6 +225,60 @@ def validate_pointer(existing, new):
     require(old_v != new_v or existing == new, "immutable pointer drift")
 
 
+def production_descriptor(manifest):
+    candidate = decode(manifest)
+    require(candidate.get("signed") is True and candidate.get("channel") == "candidate"
+            and candidate.get("production_importable") is False
+            and candidate.get("compatibility") in SIGNED_COMPATS, "invalid production source manifest")
+    return encode({**candidate, "channel": "production", "production_importable": True,
+                   "candidate_manifest_sha256": sha(manifest)})
+
+
+def validate_production_pointer(existing, new):
+    require(existing.get("channel") == "production" and existing.get("signed") is True
+            and existing.get("production_importable") is True
+            and HEX.fullmatch(str(existing.get("candidate_manifest_sha256", "")))
+            and existing.get("compatibility") in SIGNED_COMPATS, "foreign existing production pointer")
+    old_v, new_v = version_tuple(existing["tag"]), version_tuple(new["tag"])
+    require(old_v == new_v or (old_v[:-1] < new_v[:-1] and old_v[-1] < new_v[-1]),
+            "refusing production rollback or nonmonotonic build")
+    require(old_v != new_v or encode(existing) == encode(new), "immutable production pointer drift")
+    candidate = dict(existing)
+    candidate.pop("candidate_manifest_sha256")
+    candidate.update(channel="candidate", production_importable=False)
+    current = dict(new)
+    current.pop("candidate_manifest_sha256")
+    current.update(channel="candidate", production_importable=False)
+    validate_pointer(candidate, current)
+
+
+def discovery_files(manifest, request_raw):
+    # Only the existing immutable signed-v2 request route is production-eligible.
+    # Its prepare_signed verification and public asset readback precede writes.
+    m = decode(manifest)
+    request = decode(request_raw)
+    result = {NS / "latest.json": manifest}
+    if request.get("schema") == SIGNED_REQUEST:
+        require(request.get("manifest_sha256") == sha(manifest), "production request manifest mismatch")
+        result[NS / "production-latest.json"] = production_descriptor(manifest)
+    else:
+        require(m.get("signed") is False, "signed publication requires v2 request")
+    return result
+
+
+def validate_discovery_files(files):
+    for path, raw in files.items():
+        if path.exists():
+            existing = decode(path.read_bytes())
+            new = decode(raw)
+            if path.name == "production-latest.json":
+                validate_production_pointer(existing, new)
+            else:
+                validate_pointer(existing, new)
+            if encode(existing) == encode(new):
+                require(path.read_bytes() == raw, "immutable pointer bytes drift")
+
+
 def git(*args):
     subprocess.run(["git", *args], check=True)
 
@@ -232,9 +286,8 @@ def git(*args):
 def publish(version, request_raw, tag, assets):
     require(os.environ.get("GITHUB_REPOSITORY") == REPO and os.environ.get("GITHUB_REF") == "refs/heads/main"
             and os.environ.get("GITHUB_ACTIONS") == "true" and bool(os.environ.get("GH_TOKEN")), "not authorized GitHub Actions main execution")
-    latest = NS / "latest.json"
-    if latest.exists():
-        validate_pointer(decode(latest.read_bytes()), decode(assets[MANIFEST]))
+    pointers = discovery_files(assets[MANIFEST], request_raw)
+    validate_discovery_files(pointers)
     matches = [r for r in releases() if r["tag_name"] == tag]
     require(len(matches) <= 1, "duplicate release")
     if matches:
@@ -273,35 +326,38 @@ def publish(version, request_raw, tag, assets):
     for name, raw in assets.items():
         require(download(tag, name, MAX if name in {n for _, n in SIGNED_FORMATS.values()} else 65536) == raw, "public asset mismatch: " + name)
         print("PUBLIC_DOWNLOAD_PASS", name, len(raw), sha(raw), flush=True)
-    # Rebase pointer commit on current main without force; only one path is staged.
+    # Stage both pointers in one ordinary fast-forward commit. Preserve the
+    # candidate manifest byte-for-byte for already-installed r238 consumers.
     git("fetch", "origin", "main")
     git("checkout", "-B", "pankratis-latest-pointer", "origin/main")
     require((NS / "publish-requests" / (version + ".json")).read_bytes() == request_raw, "request changed during publication")
-    latest = NS / "latest.json"
-    if latest.exists():
-        validate_pointer(decode(latest.read_bytes()), decode(assets[MANIFEST]))
-        if decode(latest.read_bytes()) == decode(assets[MANIFEST]):
-            require(latest.read_bytes() == assets[MANIFEST], "immutable pointer bytes drift")
-    latest.write_bytes(assets[MANIFEST])
+    validate_discovery_files(pointers)
+    for path, raw in pointers.items():
+        path.write_bytes(raw)
     git("config", "user.name", "github-actions[bot]")
     git("config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
-    git("add", str(latest))
+    git("add", *(str(path) for path in pointers))
     changed = subprocess.check_output(["git", "diff", "--cached", "--name-only"], text=True).splitlines()
-    require(changed in ([], [str(latest)]), "unexpected staged paths")
+    require(set(changed) <= {str(path) for path in pointers}, "unexpected staged paths")
     if changed:
-        git("commit", "-m", "pankratis: advance candidate discovery to " + version)
+        git("commit", "-m", "pankratis: advance signature discovery to " + version)
         git("push", "origin", "HEAD:main")
-    url = f"https://raw.githubusercontent.com/{REPO}/main/{latest}"
     for attempt in range(10):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={"Cache-Control": "no-cache", "User-Agent": "pankratis-distribution-audit"}), timeout=30) as f:
-                if f.read(65537) == assets[MANIFEST]:
-                    print("PANKRATIS_PUBLIC_LATEST_PASS", version, sha(assets[MANIFEST]), flush=True)
-                    return
+            for path, raw in pointers.items():
+                url = f"https://raw.githubusercontent.com/{REPO}/main/{path}"
+                with urllib.request.urlopen(urllib.request.Request(url, headers={"Cache-Control": "no-cache", "User-Agent": "pankratis-distribution-audit"}), timeout=30) as f:
+                    if f.read(65537) != raw:
+                        break
+            else:
+                print("PANKRATIS_PUBLIC_LATEST_PASS", version, sha(assets[MANIFEST]), flush=True)
+                if NS / "production-latest.json" in pointers:
+                    print("PANKRATIS_PRODUCTION_DISCOVERY_PASS", version, sha(pointers[NS / "production-latest.json"]), flush=True)
+                return
         except urllib.error.URLError:
             pass
         time.sleep(attempt + 1)
-    raise ValueError("public latest verification failed")
+    raise ValueError("public discovery verification failed")
 
 
 def main():
