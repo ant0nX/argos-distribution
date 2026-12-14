@@ -275,7 +275,7 @@ def validate_discovery_files(files):
                 validate_production_pointer(existing, new)
             else:
                 validate_pointer(existing, new)
-            if encode(existing) == encode(new):
+            if version_tuple(existing["tag"]) == version_tuple(new["tag"]):
                 require(path.read_bytes() == raw, "immutable pointer bytes drift")
 
 
