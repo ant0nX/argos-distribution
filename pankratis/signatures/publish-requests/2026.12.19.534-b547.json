@@ -1,0 +1,12 @@
+{
+  "artifact_bytes": 4564719,
+  "artifact_sha256": "b8bd77f971698e026097c4d1281d7b9268afb712ccf84813cbdf99bec8791616",
+  "channel": "candidate",
+  "manifest_sha256": "26d0ae03c4443b63c2cb97f5bb00a13611808695248c97e635a636d321c18307",
+  "product": "argos-pankratis",
+  "publisher_fingerprint_sha256": "093df8b497d964503dfd5ee93a0236f9b2d304bda291874b14fa0d46274f5fc1",
+  "schema": "pankratis-signed-candidate-publish-request-v2",
+  "signature_bytes": 301,
+  "signature_sha256": "be1016b8df0c1742b5f49fbfafdaa52c2ba87915c6abdfa02aad057c59691630",
+  "version_build": "2026.12.19.534-b547"
+}
