@@ -1313,6 +1313,39 @@
       }
     },
     {
+      "id": "shadowwhisperer-malware",
+      "format": "adblock",
+      "pack": "security",
+      "primary_category": "Malware & Botnets",
+      "estimated_rules": 27236,
+      "labels": [
+        "security:malware"
+      ],
+      "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_42.txt",
+      "category": "Malware & Botnets",
+      "purpose_short": "Malware and other harmful domains",
+      "homepage": "https://github.com/ShadowWhisperer/BlockLists",
+      "provider_terms_note": "Upstream repository: Unlicense. AdGuard Hostlists Registry provides the DNS-formatted list.",
+      "source_topic": "Malware",
+      "category_id": "malware_botnets",
+      "mapping_status": "canonical",
+      "normalization": {
+        "adapter": "dns_feed_v1",
+        "input_format": "adblock",
+        "structure": "DNS-compatible Adblock rules",
+        "useful_fields": [
+          "supported domain rule targets"
+        ],
+        "ignored_fields": [
+          "unsupported non-DNS rule syntax",
+          "comments"
+        ],
+        "output_format": "normalized_domain_index",
+        "entries_unit": "unique_domains",
+        "adapter_state": "implemented"
+      }
+    },
+    {
       "id": "phishing-army",
       "format": "domain",
       "pack": "security",
