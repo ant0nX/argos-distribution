@@ -2218,7 +2218,7 @@
       "activation_eligible": false,
       "default_action": "monitor",
       "observed_source_last_updated": "2026-12-02T10:33:06Z",
-      "notes": "Certificate SHA-1 over full server certificate DER, not SPKI or ClientHello. Original CSV has listing date, fingerprint and reason; date is not expiry. SSLBL dataset CC0 per provider terms. NWRT isolated ARM64 real-snapshot lifecycle PASS, 11413 fingerprints, refresh digest rejection, immutable generation and disable; installed r222 has certificate capability but feed_active=false. Native routed FORWARD and incremental mixed-traffic performance remain open. No automatic activation, TLS interception or blind IP Block.",
+      "notes": "SHA-1 of the full leaf certificate DER. CSV contains listing date, fingerprint and reason; listing date is not expiry. CC0. No automatic activation.",
       "normalization": {
         "adapter": "signed_certificate_csv_v1",
         "input_format": "csv_sha1_cert",
@@ -2405,7 +2405,7 @@
       "publication_status": "discovery_only",
       "activation_eligible": false,
       "default_action": "monitor",
-      "notes": "DB-IP Lite CC BY 4.0; attribution link https://db-ip.com required where results displayed. December 2026 sample: 711243 rows, matching provider count. Provider SHA-1 54e57bdfda449e0be2dc91c3331e1a6aa6f5d7ac and MD5 both match decompressed CSV exactly; earlier apparent mismatch was caused by hashing the gzip container instead. Native compact Country/ASN layout benchmark PASS; production Feed Manager adapter and resource qualification remain open. No external API or packet-path downloader; no automatic Block. Exact checksum-pinned December context release metadata supplied for existing Feed Manager candidate compilation. No threat-indicator admission or activation grant.",
+      "notes": "DB-IP Lite CC BY 4.0; attribution link https://db-ip.com required where results are displayed. Geographic context, not threat reputation.",
       "observed_source_last_updated": "2026-12-01",
       "context_release": {
         "release": "2026-12",
@@ -2452,7 +2452,7 @@
       "publication_status": "discovery_only",
       "activation_eligible": false,
       "default_action": "monitor",
-      "notes": "DB-IP Lite CC BY 4.0; attribution link https://db-ip.com required where results displayed. December 2026 sample: 489858 rows, matching provider count. Provider SHA-1 a3c2ba998d20b803bdf49303ee37f67fd4220e84 and MD5 both match decompressed CSV exactly; earlier apparent mismatch was caused by hashing the gzip container instead. Native compact Country/ASN layout benchmark PASS; production Feed Manager adapter and resource qualification remain open. No external API or packet-path downloader; no automatic Block. Exact checksum-pinned December context release metadata supplied for existing Feed Manager candidate compilation. No threat-indicator admission or activation grant.",
+      "notes": "DB-IP Lite CC BY 4.0; attribution link https://db-ip.com required where results are displayed. ASN context, not threat reputation.",
       "observed_source_last_updated": "2026-12-01",
       "context_release": {
         "release": "2026-12",
@@ -2650,7 +2650,7 @@
       "publication_status": "discovery_only",
       "activation_eligible": false,
       "default_action": "monitor",
-      "notes": "Official terms allow commercial use of defined Data without charge; redistribution and current applicable terms require review. Descriptive User-Agent; register free application key for automatic refresh. One bounded manual sample via official HTTPS CDN redirect: 42168 verified-online rows, 40251 HTTPS, 1912 HTTP, 5 unsupported by evaluation; 42005 distinct URL tuples. No exact URL consumer connected; do not broaden to hostname Block. No provider data mirrored.",
+      "notes": "Provider terms allow commercial use of defined Data; review redistribution terms. Descriptive User-Agent and application key for automatic refresh. Exact URL evidence, not hostname blocking.",
       "observed_source_last_updated": "2026-12-05T15:21:46Z",
       "normalization": {
         "adapter": null,
@@ -3638,7 +3638,7 @@
       "source_family": "hagezi-nrd",
       "variant": "7d",
       "source_overlap_policy": "preserve_provenance_no_double_score",
-      "notes": "Unfiltered age signal; large source; upstream Stamus Labs updates may lag. Entropy list is subset, not independent evidence. Existing DNS Feed Manager refused domain budget 400000; no truncation or activation.",
+      "notes": "Unfiltered domain age signal; large source. Entropy list is a subset, not independent evidence.",
       "normalization": {
         "adapter": null,
         "input_format": "domain",
@@ -3670,7 +3670,7 @@
       "source_family": "hagezi-nrd",
       "variant": "entropy-7d",
       "source_overlap_policy": "preserve_provenance_no_double_score",
-      "notes": "High entropy subset of NRD7; heuristic not malware proof. Source freshness may lag; measure shared index footprint. Existing DNS Feed Manager download exceeded configured byte/time limit in host trial; not qualified.",
+      "notes": "High entropy subset of NRD7; heuristic, not malware proof. Source freshness may vary.",
       "normalization": {
         "adapter": null,
         "input_format": "domain",
@@ -3720,79 +3720,73 @@
       "id": "existing-ut1-toulouse",
       "label": "UT1 Toulouse topic categorization",
       "status": "existing_hint_adapter_in_site_rating_app",
-      "repo_code": "src/argos_site_rating/v2/feeds.py:UT1_CATEGORY",
       "source_homepage": "https://dsi.ut-capitole.fr/blacklists/",
       "source_documentation": "https://dsi.ut-capitole.fr/blacklists/download/",
       "source_license": "CC BY-SA 4.0",
       "role": "category_hint",
       "data_format": "tar_gz_by_category_domains",
       "domain_scope": "listed_domain_may_cover_subdomains_if_policy_proves_owner",
-      "notes": "Use mapped category as hint; lists not all equally maintained; primary actively maintained category is adult. Existing pipeline already maps numerous UT1 labels."
+      "notes": "Category hints; maintenance varies by list."
     },
     {
       "id": "existing-blocklistproject",
       "label": "Block List Project lists",
       "status": "existing_hint_adapter_in_site_rating_app",
-      "repo_code": "src/argos_site_rating/v2/feeds.py:BLP_CATEGORY",
       "source_homepage": "https://blocklistproject.github.io/Lists/",
       "source_documentation": "https://github.com/blocklistproject/Lists",
       "source_license": "Unlicense stated by project; upstream attribution review",
       "role": "category_or_risk_hint",
       "data_format": "per_category_plain_domains",
       "domain_scope": "exact_hostname_by_existing_adapter",
-      "notes": "Existing adapter already has categories for advertising, malware, phishing, piracy, gambling, social platforms, telemetry. Aggregate outputs include upstream lists; avoid duplicate confidence and automatic Block."
+      "notes": "Category evidence; aggregated upstream sources are not independent evidence."
     },
     {
       "id": "existing-domain-list-community",
       "label": "v2fly domain-list-community geosite categories",
       "status": "existing_hint_adapter_in_site_rating_app",
-      "repo_code": "src/argos_site_rating/v2/hints.py:DLC_LISTS",
       "source_homepage": "https://github.com/v2fly/domain-list-community",
       "source_documentation": "https://github.com/v2fly/domain-list-community",
       "source_license": "MIT claimed by existing pipeline; validate upstream per-list",
       "role": "category_hint",
       "data_format": "geosite_domain_full_suffix_rules",
       "domain_scope": "domain_vs_full_semantics_must_be_preserved",
-      "notes": "Already used for media/games/social/ecommerce/finance/education/cryptocurrency signals. Region, geolocation and routing lists are not content categories."
+      "notes": "Topic lists provide category evidence; routing and regional lists are not content categories."
     },
     {
       "id": "existing-wikidata",
       "label": "Wikidata official websites and entities",
       "status": "existing_enrichment_adapter_in_site_rating_app",
-      "repo_code": "src/argos_site_rating/v2/sources.py; src/argos_site_rating/v2/wikidata_build.py",
       "source_homepage": "https://www.wikidata.org/",
       "source_documentation": "https://www.wikidata.org/wiki/Wikidata:Licensing",
       "source_license": "CC0 structured data",
       "role": "entity_identity_and_website_topic",
       "data_format": "truthy_rdf_and_local_reduced_jsonl",
       "domain_scope": "explicit_official_website_mapping_only",
-      "notes": "Already integrated; new ROR and OpenAlex records often overlap entity IDs and must not be counted as independent validation."
+      "notes": "Entity metadata may overlap ROR and OpenAlex."
     },
     {
       "id": "existing-cloudflare-radar-ranking",
       "label": "Cloudflare Radar top-domain ranking",
       "status": "existing_discovery_not_category_feed",
-      "repo_code": "tools/v2_chains/orchestrate.py; tools/v2_chains/db_import_radar.py",
       "source_homepage": "https://radar.cloudflare.com/",
       "source_documentation": "https://developers.cloudflare.com/radar/",
       "source_license": "check_Radar_terms",
       "role": "discovery_and_prioritization_only",
       "data_format": "ranked_domains",
       "domain_scope": "not_category_evidence",
-      "notes": "A top-rank is NOT a genre or quality label; Cloudflare per-domain category lookup is separate and not yet supported."
+      "notes": "Popularity ranking, not content classification."
     },
     {
       "id": "existing-tranco-ranking",
       "label": "Tranco ranked domains",
       "status": "existing_discovery_not_category_feed",
-      "repo_code": "src/argos_site_rating/domain_discovery.py",
       "source_homepage": "https://tranco-list.eu/",
       "source_documentation": "https://tranco-list.eu/",
       "source_license": "review_Tranco_terms",
       "role": "discovery_and_prioritization_only",
       "data_format": "ranked_domains",
       "domain_scope": "not_category_evidence",
-      "notes": "Popularity ranking is not an editorial category."
+      "notes": "Popularity ranking, not content classification."
     }
   ],
   "extended_registry": {
