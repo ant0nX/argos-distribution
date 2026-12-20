@@ -2,89 +2,83 @@
   "schema_version": 1,
   "name": "ARGOS Domains category enrichment source inventory",
   "review_date": "2026-11-09",
-  "purpose": "Offline source discovery for site-rating-app to enrich canonical Domains/ARGDOM3 category taxonomy; not live router feeds, TI confidence or auto Block.",
+  "purpose": "Metadata catalog of domain-category evidence sources.",
   "publication_mode": "metadata_only_no_fetch",
-  "consumer": "argos-site-rating-app/offline_domains_rating",
-  "taxonomy": "src/argos_site_rating/taxonomy.py (site-rating-app); do not invent new categories or rewrite existing accepted labels",
-  "rating_database": "site-rating-app/data/site-rating.db (only reviewed resolved domain/category to ARGDOM3)",
+  "consumer": "ARGOS domain categorization",
+  "taxonomy": "Canonical ARGOS domain categories",
+  "rating_database": "Reviewed domain-category classifications",
   "already_integrated_or_used": [
     {
       "id": "existing-ut1-toulouse",
       "label": "UT1 Toulouse topic categorization",
       "status": "existing_hint_adapter_in_site_rating_app",
-      "repo_code": "src/argos_site_rating/v2/feeds.py:UT1_CATEGORY",
       "source_homepage": "https://dsi.ut-capitole.fr/blacklists/",
       "source_documentation": "https://dsi.ut-capitole.fr/blacklists/download/",
       "source_license": "CC BY-SA 4.0",
       "role": "category_hint",
       "data_format": "tar_gz_by_category_domains",
       "domain_scope": "listed_domain_may_cover_subdomains_if_policy_proves_owner",
-      "notes": "Use mapped category as hint; lists not all equally maintained; primary actively maintained category is adult. Existing pipeline already maps numerous UT1 labels."
+      "notes": "Category hints; maintenance varies by list."
     },
     {
       "id": "existing-blocklistproject",
       "label": "Block List Project lists",
       "status": "existing_hint_adapter_in_site_rating_app",
-      "repo_code": "src/argos_site_rating/v2/feeds.py:BLP_CATEGORY",
       "source_homepage": "https://blocklistproject.github.io/Lists/",
       "source_documentation": "https://github.com/blocklistproject/Lists",
       "source_license": "Unlicense stated by project; upstream attribution review",
       "role": "category_or_risk_hint",
       "data_format": "per_category_plain_domains",
       "domain_scope": "exact_hostname_by_existing_adapter",
-      "notes": "Existing adapter already has categories for advertising, malware, phishing, piracy, gambling, social platforms, telemetry. Aggregate outputs include upstream lists; avoid duplicate confidence and automatic Block."
+      "notes": "Category evidence; aggregated upstream sources are not independent evidence."
     },
     {
       "id": "existing-domain-list-community",
       "label": "v2fly domain-list-community geosite categories",
       "status": "existing_hint_adapter_in_site_rating_app",
-      "repo_code": "src/argos_site_rating/v2/hints.py:DLC_LISTS",
       "source_homepage": "https://github.com/v2fly/domain-list-community",
       "source_documentation": "https://github.com/v2fly/domain-list-community",
       "source_license": "MIT claimed by existing pipeline; validate upstream per-list",
       "role": "category_hint",
       "data_format": "geosite_domain_full_suffix_rules",
       "domain_scope": "domain_vs_full_semantics_must_be_preserved",
-      "notes": "Already used for media/games/social/ecommerce/finance/education/cryptocurrency signals. Region, geolocation and routing lists are not content categories."
+      "notes": "Topic lists provide category evidence; routing and regional lists are not content categories."
     },
     {
       "id": "existing-wikidata",
       "label": "Wikidata official websites and entities",
       "status": "existing_enrichment_adapter_in_site_rating_app",
-      "repo_code": "src/argos_site_rating/v2/sources.py; src/argos_site_rating/v2/wikidata_build.py",
       "source_homepage": "https://www.wikidata.org/",
       "source_documentation": "https://www.wikidata.org/wiki/Wikidata:Licensing",
       "source_license": "CC0 structured data",
       "role": "entity_identity_and_website_topic",
       "data_format": "truthy_rdf_and_local_reduced_jsonl",
       "domain_scope": "explicit_official_website_mapping_only",
-      "notes": "Already integrated; new ROR and OpenAlex records often overlap entity IDs and must not be counted as independent validation."
+      "notes": "Entity metadata may overlap ROR and OpenAlex."
     },
     {
       "id": "existing-cloudflare-radar-ranking",
       "label": "Cloudflare Radar top-domain ranking",
       "status": "existing_discovery_not_category_feed",
-      "repo_code": "tools/v2_chains/orchestrate.py; tools/v2_chains/db_import_radar.py",
       "source_homepage": "https://radar.cloudflare.com/",
       "source_documentation": "https://developers.cloudflare.com/radar/",
       "source_license": "check_Radar_terms",
       "role": "discovery_and_prioritization_only",
       "data_format": "ranked_domains",
       "domain_scope": "not_category_evidence",
-      "notes": "A top-rank is NOT a genre or quality label; Cloudflare per-domain category lookup is separate and not yet supported."
+      "notes": "Popularity ranking, not content classification."
     },
     {
       "id": "existing-tranco-ranking",
       "label": "Tranco ranked domains",
       "status": "existing_discovery_not_category_feed",
-      "repo_code": "src/argos_site_rating/domain_discovery.py",
       "source_homepage": "https://tranco-list.eu/",
       "source_documentation": "https://tranco-list.eu/",
       "source_license": "review_Tranco_terms",
       "role": "discovery_and_prioritization_only",
       "data_format": "ranked_domains",
       "domain_scope": "not_category_evidence",
-      "notes": "Popularity ranking is not an editorial category."
+      "notes": "Popularity ranking, not content classification."
     }
   ],
   "additional_candidates": [
