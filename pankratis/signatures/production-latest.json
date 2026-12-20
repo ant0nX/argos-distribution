@@ -2,18 +2,18 @@
   "artifact_type": "unified_runtime_signatures",
   "assets": {
     "argos-signatures-argdom4.bin": {
-      "bytes": 4564719,
+      "bytes": 4638342,
       "role": "Unified seven-section candidate",
-      "sha256": "b8bd77f971698e026097c4d1281d7b9268afb712ccf84813cbdf99bec8791616"
+      "sha256": "af427718a0ede5058e36498a23066f43a110d648660508a611a32988e8f18ba3"
     },
     "argos-signatures-argdom4.bin.minisig": {
       "bytes": 301,
       "role": "Minisign detached signature",
-      "sha256": "be1016b8df0c1742b5f49fbfafdaa52c2ba87915c6abdfa02aad057c59691630"
+      "sha256": "c782c37648f0baef8c5ff62b4a055b281d2e127bff599c06bdd0f681164b02c1"
     }
   },
-  "build_number": 547,
-  "candidate_manifest_sha256": "26d0ae03c4443b63c2cb97f5bb00a13611808695248c97e635a636d321c18307",
+  "build_number": 604,
+  "candidate_manifest_sha256": "b4445edf5ba66162f21299de206eaf8ac65d10369229448e7cd862f791a2d557",
   "channel": "production",
   "compatibility": "pankratis-argospk1-argdom4-app-ips-dnsfd2-v1",
   "container_format": "ARGOSPK1",
@@ -21,8 +21,8 @@
   "dns_service_associations_provenance_sha256": "54742a33c6ea817cccbd38f5e14ba84e20f69aee48e5e141198f807b2b6bb606",
   "domains_format": "ARGDOM4",
   "format_digest": "b21037d5d60edd27cb3158c90c25396614ced8950f702dd37d661bf7c133b68e",
-  "github_release_url": "https://github.com/ant0nX/argos-distribution/releases/tag/pankratis-signatures-v2026.12.19.534-b547",
-  "input_digest": "58bdd710fdf7899404f3c3993f9afef4a6b673124cd380b517b29db04c16f7d6",
+  "github_release_url": "https://github.com/ant0nX/argos-distribution/releases/tag/pankratis-signatures-v2026.12.20.591-b604",
+  "input_digest": "1df9f3d78a4a1d3c9b1b14aa07c53879702f53813741f22a3e7c3643c35a234d",
   "product": "argos-pankratis",
   "production_importable": true,
   "publisher": {
@@ -39,6 +39,6 @@
   "runtime_rules_format": "APP_RULE_V1,IPS_RULE_V1",
   "schema": "ARGOS-GITHUB-SIGNATURE-RELEASE-2",
   "signed": true,
-  "tag": "pankratis-signatures-v2026.12.19.534-b547",
-  "version": "2026.12.19.534"
+  "tag": "pankratis-signatures-v2026.12.20.591-b604",
+  "version": "2026.12.20.591"
 }
