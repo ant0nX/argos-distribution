@@ -1906,6 +1906,38 @@
       }
     }
   ],
+  "tls_feeds": [
+    {
+      "id": "sslbl_monitor",
+      "label": "SSLBL certificates",
+      "scope": "tls",
+      "kind": "certificate",
+      "format": "sslbl_csv",
+      "url": "https://sslbl.abuse.ch/blacklist/sslblacklist.csv",
+      "homepage": "https://sslbl.abuse.ch/",
+      "purpose": "SHA-1 fingerprints of TLS server certificates used by malware",
+      "purpose_short": "Malicious certificates",
+      "category": "Malware & Botnets",
+      "estimated_entries": 11400,
+      "enforcement": "monitor",
+      "provider_terms_note": "CC0 1.0 (abuse.ch SSLBL)."
+    },
+    {
+      "id": "honeylabs_ja4",
+      "label": "HoneyLabs JA4",
+      "scope": "tls",
+      "kind": "ja4",
+      "format": "honeylabs_ja4_json",
+      "url": "https://honeylabs.net/feed/fingerprints.json",
+      "homepage": "https://honeylabs.net/",
+      "purpose": "JA4 fingerprints of TLS clients seen by HoneyLabs honeypots",
+      "purpose_short": "TLS client fingerprints",
+      "category": "Malware & Botnets",
+      "estimated_entries": 50,
+      "enforcement": "monitor",
+      "provider_terms_note": "Review the provider terms before use."
+    }
+  ],
   "category_options": {
     "ip": [
       "Bogon / Invalid",
