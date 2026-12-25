@@ -1904,6 +1904,326 @@
         "entries_unit": "unique_domains",
         "adapter_state": "implemented"
       }
+    },
+    {
+      "id": "hagezi-native-amazon",
+      "format": "adblock",
+      "pack": "native-trackers",
+      "primary_category": "Marketing & Tracking",
+      "estimated_rules": null,
+      "labels": [
+        "tracker:native",
+        "tracker:amazon"
+      ],
+      "url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.amazon.txt",
+      "category": "Marketing & Tracking",
+      "purpose_short": "Native tracker: Amazon (Devices, Shopping, Video)",
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "source_topic": "Marketing & Tracking",
+      "category_id": "marketing_tracking",
+      "mapping_status": "canonical",
+      "normalization": {
+        "adapter": "dns_feed_v1",
+        "input_format": "adblock",
+        "structure": "Adblock rules",
+        "useful_fields": [
+          "domain"
+        ],
+        "ignored_fields": [
+          "comments"
+        ],
+        "output_format": "normalized_domain_index",
+        "entries_unit": "unique_domains",
+        "adapter_state": "implemented"
+      }
+    },
+    {
+      "id": "hagezi-native-huawei",
+      "format": "adblock",
+      "pack": "native-trackers",
+      "primary_category": "Marketing & Tracking",
+      "estimated_rules": null,
+      "labels": [
+        "tracker:native",
+        "tracker:huawei"
+      ],
+      "url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.huawei.txt",
+      "category": "Marketing & Tracking",
+      "purpose_short": "Native tracker: Huawei (Devices)",
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "source_topic": "Marketing & Tracking",
+      "category_id": "marketing_tracking",
+      "mapping_status": "canonical",
+      "normalization": {
+        "adapter": "dns_feed_v1",
+        "input_format": "adblock",
+        "structure": "Adblock rules",
+        "useful_fields": [
+          "domain"
+        ],
+        "ignored_fields": [
+          "comments"
+        ],
+        "output_format": "normalized_domain_index",
+        "entries_unit": "unique_domains",
+        "adapter_state": "implemented"
+      }
+    },
+    {
+      "id": "hagezi-native-samsung",
+      "format": "adblock",
+      "pack": "native-trackers",
+      "primary_category": "Marketing & Tracking",
+      "estimated_rules": null,
+      "labels": [
+        "tracker:native",
+        "tracker:samsung"
+      ],
+      "url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.samsung.txt",
+      "category": "Marketing & Tracking",
+      "purpose_short": "Native tracker: Samsung",
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "source_topic": "Marketing & Tracking",
+      "category_id": "marketing_tracking",
+      "mapping_status": "canonical",
+      "normalization": {
+        "adapter": "dns_feed_v1",
+        "input_format": "adblock",
+        "structure": "Adblock rules",
+        "useful_fields": [
+          "domain"
+        ],
+        "ignored_fields": [
+          "comments"
+        ],
+        "output_format": "normalized_domain_index",
+        "entries_unit": "unique_domains",
+        "adapter_state": "implemented"
+      }
+    },
+    {
+      "id": "hagezi-native-tiktok",
+      "format": "adblock",
+      "pack": "native-trackers",
+      "primary_category": "Marketing & Tracking",
+      "estimated_rules": null,
+      "labels": [
+        "tracker:native",
+        "tracker:tiktok"
+      ],
+      "url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.tiktok.txt",
+      "category": "Marketing & Tracking",
+      "purpose_short": "Native tracker: TikTok (Fingerprinting)",
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "source_topic": "Marketing & Tracking",
+      "category_id": "marketing_tracking",
+      "mapping_status": "canonical",
+      "normalization": {
+        "adapter": "dns_feed_v1",
+        "input_format": "adblock",
+        "structure": "Adblock rules",
+        "useful_fields": [
+          "domain"
+        ],
+        "ignored_fields": [
+          "comments"
+        ],
+        "output_format": "normalized_domain_index",
+        "entries_unit": "unique_domains",
+        "adapter_state": "implemented"
+      }
+    },
+    {
+      "id": "hagezi-native-tiktok-extended",
+      "format": "adblock",
+      "pack": "native-trackers",
+      "primary_category": "Marketing & Tracking",
+      "estimated_rules": null,
+      "labels": [
+        "tracker:native",
+        "tracker:tiktok"
+      ],
+      "url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.tiktok.extended.txt",
+      "category": "Marketing & Tracking",
+      "purpose_short": "Native tracker: TikTok (Fingerprinting) Aggressive",
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "source_topic": "Marketing & Tracking",
+      "category_id": "marketing_tracking",
+      "mapping_status": "canonical",
+      "normalization": {
+        "adapter": "dns_feed_v1",
+        "input_format": "adblock",
+        "structure": "Adblock rules",
+        "useful_fields": [
+          "domain"
+        ],
+        "ignored_fields": [
+          "comments"
+        ],
+        "output_format": "normalized_domain_index",
+        "entries_unit": "unique_domains",
+        "adapter_state": "implemented"
+      }
+    },
+    {
+      "id": "hagezi-native-lgwebos",
+      "format": "adblock",
+      "pack": "native-trackers",
+      "primary_category": "Marketing & Tracking",
+      "estimated_rules": null,
+      "labels": [
+        "tracker:native",
+        "tracker:lgwebos"
+      ],
+      "url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.lgwebos.txt",
+      "category": "Marketing & Tracking",
+      "purpose_short": "Native tracker: LG webOS",
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "source_topic": "Marketing & Tracking",
+      "category_id": "marketing_tracking",
+      "mapping_status": "canonical",
+      "normalization": {
+        "adapter": "dns_feed_v1",
+        "input_format": "adblock",
+        "structure": "Adblock rules",
+        "useful_fields": [
+          "domain"
+        ],
+        "ignored_fields": [
+          "comments"
+        ],
+        "output_format": "normalized_domain_index",
+        "entries_unit": "unique_domains",
+        "adapter_state": "implemented"
+      }
+    },
+    {
+      "id": "hagezi-native-roku",
+      "format": "adblock",
+      "pack": "native-trackers",
+      "primary_category": "Marketing & Tracking",
+      "estimated_rules": null,
+      "labels": [
+        "tracker:native",
+        "tracker:roku"
+      ],
+      "url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.roku.txt",
+      "category": "Marketing & Tracking",
+      "purpose_short": "Native tracker: Roku",
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "source_topic": "Marketing & Tracking",
+      "category_id": "marketing_tracking",
+      "mapping_status": "canonical",
+      "normalization": {
+        "adapter": "dns_feed_v1",
+        "input_format": "adblock",
+        "structure": "Adblock rules",
+        "useful_fields": [
+          "domain"
+        ],
+        "ignored_fields": [
+          "comments"
+        ],
+        "output_format": "normalized_domain_index",
+        "entries_unit": "unique_domains",
+        "adapter_state": "implemented"
+      }
+    },
+    {
+      "id": "hagezi-native-vivo",
+      "format": "adblock",
+      "pack": "native-trackers",
+      "primary_category": "Marketing & Tracking",
+      "estimated_rules": null,
+      "labels": [
+        "tracker:native",
+        "tracker:vivo"
+      ],
+      "url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.vivo.txt",
+      "category": "Marketing & Tracking",
+      "purpose_short": "Native tracker: Vivo",
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "source_topic": "Marketing & Tracking",
+      "category_id": "marketing_tracking",
+      "mapping_status": "canonical",
+      "normalization": {
+        "adapter": "dns_feed_v1",
+        "input_format": "adblock",
+        "structure": "Adblock rules",
+        "useful_fields": [
+          "domain"
+        ],
+        "ignored_fields": [
+          "comments"
+        ],
+        "output_format": "normalized_domain_index",
+        "entries_unit": "unique_domains",
+        "adapter_state": "implemented"
+      }
+    },
+    {
+      "id": "hagezi-native-oppo-realme",
+      "format": "adblock",
+      "pack": "native-trackers",
+      "primary_category": "Marketing & Tracking",
+      "estimated_rules": null,
+      "labels": [
+        "tracker:native",
+        "tracker:oppo-realme"
+      ],
+      "url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.oppo-realme.txt",
+      "category": "Marketing & Tracking",
+      "purpose_short": "Native tracker: OPPO/Realme",
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "source_topic": "Marketing & Tracking",
+      "category_id": "marketing_tracking",
+      "mapping_status": "canonical",
+      "normalization": {
+        "adapter": "dns_feed_v1",
+        "input_format": "adblock",
+        "structure": "Adblock rules",
+        "useful_fields": [
+          "domain"
+        ],
+        "ignored_fields": [
+          "comments"
+        ],
+        "output_format": "normalized_domain_index",
+        "entries_unit": "unique_domains",
+        "adapter_state": "implemented"
+      }
+    },
+    {
+      "id": "hagezi-native-xiaomi",
+      "format": "adblock",
+      "pack": "native-trackers",
+      "primary_category": "Marketing & Tracking",
+      "estimated_rules": null,
+      "labels": [
+        "tracker:native",
+        "tracker:xiaomi"
+      ],
+      "url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.xiaomi.txt",
+      "category": "Marketing & Tracking",
+      "purpose_short": "Native tracker: Xiaomi",
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "source_topic": "Marketing & Tracking",
+      "category_id": "marketing_tracking",
+      "mapping_status": "canonical",
+      "normalization": {
+        "adapter": "dns_feed_v1",
+        "input_format": "adblock",
+        "structure": "Adblock rules",
+        "useful_fields": [
+          "domain"
+        ],
+        "ignored_fields": [
+          "comments"
+        ],
+        "output_format": "normalized_domain_index",
+        "entries_unit": "unique_domains",
+        "adapter_state": "implemented"
+      }
     }
   ],
   "tls_feeds": [
@@ -3866,5 +4186,27 @@
     "source_rights": "all candidate rights and interfaces require independent review",
     "taxonomy_category_options": 87,
     "taxonomy_authority": "Pankratis packaged taxonomy.json (87 canonical IDs), not feed-topic candidate kind"
+  },
+  "packs": {
+    "native-trackers": {
+      "label": "Native trackers",
+      "description": "Blocks the native trackers built into devices, apps, services and operating systems that quietly track activity. Some of these may occasionally limit functionality. Light and Normal: baseline, only trackers that do not break functionality. Pro: blocks more than the baseline while staying out of the way. Pro++ (aggressive): blocks nearly all of them, which may cause restrictions or limit some features. Ultimate: most thorough, blocks all native trackers for maximum privacy. When combined with the standard lists you may need to unblock a specific tracker manually. One selection enables all members.",
+      "members": [
+        "hagezi-native-amazon",
+        "hagezi-native-apple",
+        "hagezi-native-huawei",
+        "hagezi-native-winoffice",
+        "hagezi-native-samsung",
+        "hagezi-native-tiktok",
+        "hagezi-native-tiktok-extended",
+        "hagezi-native-lgwebos",
+        "hagezi-native-roku",
+        "hagezi-native-vivo",
+        "hagezi-native-oppo-realme",
+        "hagezi-native-xiaomi"
+      ],
+      "source": "Hagezi dns-blocklists (native.*.txt, adblock format). Homepage: https://github.com/hagezi/dns-blocklists",
+      "license_status": "hold_gpl_and_upstream (firewall-downloaded lists; owner resolved 2026-12-25)"
+    }
   }
 }
