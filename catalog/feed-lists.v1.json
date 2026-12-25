@@ -1938,6 +1938,17 @@
       "provider_terms_note": "Review the provider terms before use."
     }
   ],
+  "service_feeds": [
+    {
+      "id": "adguard_services",
+      "name": "AdGuard blocked services",
+      "url": "https://adguardteam.github.io/HostlistsRegistry/assets/services.json",
+      "format": "adguard-services",
+      "homepage": "https://github.com/AdguardTeam/HostlistsRegistry",
+      "purpose_short": "Whole services (TikTok, YouTube ...) and their domains",
+      "provider_terms_note": "GPL-3.0; downloaded by the router from the provider, not mirrored here."
+    }
+  ],
   "category_options": {
     "ip": [
       "Bogon / Invalid",
