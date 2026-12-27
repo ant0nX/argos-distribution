@@ -2224,6 +2224,73 @@
         "entries_unit": "unique_domains",
         "adapter_state": "implemented"
       }
+    },
+    {
+      "id": "urlhaus-hostfile",
+      "format": "hosts",
+      "pack": "security",
+      "primary_category": "Malware & Botnets",
+      "estimated_rules": null,
+      "labels": [
+        "security:malware",
+        "malware:distribution"
+      ],
+      "url": "https://urlhaus.abuse.ch/downloads/hostfile/",
+      "category": "Malware & Botnets",
+      "purpose_short": "Malware distribution hosts",
+      "homepage": "https://urlhaus.abuse.ch/",
+      "source_topic": "Malware Distribution",
+      "category_id": "malware_botnets",
+      "mapping_status": "canonical",
+      "provider_terms_note": "abuse.ch URLhaus. Licence to be confirmed before activation; not verified from this session (endpoint not reachable here).",
+      "normalization": {
+        "adapter": "dns_feed_v1",
+        "input_format": "hosts",
+        "structure": "Hosts-file lines: address then hostnames",
+        "useful_fields": [
+          "valid hostname tokens"
+        ],
+        "ignored_fields": [
+          "address",
+          "comments"
+        ],
+        "output_format": "normalized_domain_index",
+        "entries_unit": "unique_domains",
+        "adapter_state": "implemented"
+      }
+    },
+    {
+      "id": "hagezi-dga7",
+      "format": "domain",
+      "pack": "security",
+      "primary_category": "Suspicious & DGA Domains",
+      "estimated_rules": null,
+      "labels": [
+        "security:dga",
+        "heuristic:high-entropy"
+      ],
+      "url": "https://cdn.jsdelivr.net/gh/hagezi/nrd@latest/domains/dga7.txt",
+      "category": "Suspicious & DGA Domains",
+      "purpose_short": "High-entropy newly registered domains (DGA-like)",
+      "homepage": "https://github.com/hagezi/nrd",
+      "source_topic": "DGA / Suspicious",
+      "category_id": "suspicious_dga_domains",
+      "mapping_status": "canonical",
+      "provider_terms_note": "GPL-3.0 upstream (Hagezi). Heuristic subset of NRD7, not malware proof. Endpoint not reachable from this session, not verified.",
+      "normalization": {
+        "adapter": "dns_feed_v1",
+        "input_format": "domain",
+        "structure": "One domain per line",
+        "useful_fields": [
+          "domain"
+        ],
+        "ignored_fields": [
+          "comments"
+        ],
+        "output_format": "normalized_domain_index",
+        "entries_unit": "unique_domains",
+        "adapter_state": "implemented"
+      }
     }
   ],
   "tls_feeds": [
