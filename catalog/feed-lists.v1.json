@@ -738,7 +738,7 @@
       "source_url_ipv4": "https://raw.githubusercontent.com/duggytuxy/Data-Shield_IPv4_Blocklist/refs/heads/main/prod_data-shield_ipv4_blocklist.txt",
       "source_url_ipv6": null,
       "homepage": "https://github.com/duggytuxy/Data-Shield_IPv4_Blocklist",
-      "provider_terms_note": "See repository licence.",
+      "provider_terms_note": "See repository licence. Endpoint checked 2026-12-28: HTTP 200, about 117k IPv4 entries.",
       "category": "Scanner / Attacker",
       "purpose_short": "Malicious IPv4",
       "normalization": {
