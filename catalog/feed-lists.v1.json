@@ -738,7 +738,7 @@
       "source_url_ipv4": "https://raw.githubusercontent.com/duggytuxy/Data-Shield_IPv4_Blocklist/refs/heads/main/prod_data-shield_ipv4_blocklist.txt",
       "source_url_ipv6": null,
       "homepage": "https://github.com/duggytuxy/Data-Shield_IPv4_Blocklist",
-      "provider_terms_note": "See repository licence.",
+      "provider_terms_note": "See repository licence. Endpoint checked 2026-12-28: HTTP 200, about 117k IPv4 entries.",
       "category": "Scanner / Attacker",
       "purpose_short": "Malicious IPv4",
       "normalization": {
@@ -1237,6 +1237,34 @@
         ],
         "ignored_fields": [
           "remaining columns",
+          "comments"
+        ],
+        "output_format": "ipv4_ipv6_cidr",
+        "entries_unit": "compiled_cidr",
+        "adapter_state": "implemented"
+      }
+    },
+    {
+      "id": "abuseipdb",
+      "scope": "ip",
+      "level": "2.3",
+      "direction": "inbound",
+      "format": "plain",
+      "estimated_entries": null,
+      "purpose": "AbuseIPDB most-reported IP addresses (aggregated, last 1 day)",
+      "source_url_ipv4": "https://raw.githubusercontent.com/borestad/blocklist-abuseipdb/main/abuseipdb-s100-1d.ipv4",
+      "homepage": "https://github.com/borestad/blocklist-abuseipdb",
+      "provider_terms_note": "Aggregated from AbuseIPDB reports by borestad/blocklist-abuseipdb. Endpoint checked 2026-12-28: HTTP 200, about 5.5 MB. Repo LICENSE not found at main (404); licence still to be confirmed before use.",
+      "category": "Malicious Networks",
+      "purpose_short": "Most-reported attacker IPs (AbuseIPDB)",
+      "normalization": {
+        "adapter": "legacy_ip_v1",
+        "input_format": "plain",
+        "structure": "One IPv4 address or CIDR per line, '#' comment lines",
+        "useful_fields": [
+          "first IP/CIDR token"
+        ],
+        "ignored_fields": [
           "comments"
         ],
         "output_format": "ipv4_ipv6_cidr",
