@@ -2310,7 +2310,7 @@
       "category_id": "malware_botnets",
       "mapping_status": "canonical",
       "mapping_note": "Many entries are legitimate sites that were compromised. Whole-domain blocking can over-block; consumer policy should decide.",
-      "provider_terms_note": "Repo LICENSE.md is MIT (Mitchell Krog). The hosts file header says 'free to copy and distribute for non-commercial uses, as long as the original URL and attribution is included'. These two conflict. NOT cleared for commercial use until the owner decides.",
+      "provider_terms_note": "Repo LICENSE.md is MIT (Mitchell Krog). Owner decision: MIT is GO for commercial use. The hosts file header mentions non-commercial use; the MIT licence is treated as governing.",
       "normalization": {
         "adapter": "dns_feed_v1",
         "input_format": "hosts",
