@@ -2242,7 +2242,7 @@
       "source_topic": "Malware Distribution",
       "category_id": "malware_botnets",
       "mapping_status": "canonical",
-      "provider_terms_note": "abuse.ch URLhaus. Licence to be confirmed before activation; not verified from this session (endpoint not reachable here).",
+      "provider_terms_note": "Endpoint checked 2026-12-28: HTTP 410 Gone. Since 21 Oct 2026 abuse.ch file exports need an Auth-Key; the legacy URL is no longer served. Do not ingest until an Auth-Key is provided and the API export is adapted.",
       "normalization": {
         "adapter": "dns_feed_v1",
         "input_format": "hosts",
@@ -2256,7 +2256,7 @@
         ],
         "output_format": "normalized_domain_index",
         "entries_unit": "unique_domains",
-        "adapter_state": "implemented"
+        "adapter_state": "requires_new_adapter"
       }
     },
     {
@@ -2264,7 +2264,7 @@
       "format": "domain",
       "pack": "security",
       "primary_category": "Suspicious & DGA Domains",
-      "estimated_rules": null,
+      "estimated_rules": 608895,
       "labels": [
         "security:dga",
         "heuristic:high-entropy"
@@ -2276,7 +2276,7 @@
       "source_topic": "DGA / Suspicious",
       "category_id": "suspicious_dga_domains",
       "mapping_status": "canonical",
-      "provider_terms_note": "GPL-3.0 upstream (Hagezi). Heuristic subset of NRD7, not malware proof. Endpoint not reachable from this session, not verified.",
+      "provider_terms_note": "GPL-3.0 upstream (Hagezi nrd repo). Endpoint checked 2026-12-28: HTTP 200, 608,895 domains, one per line. Heuristic high-entropy subset of NRD7, not malware proof.",
       "normalization": {
         "adapter": "dns_feed_v1",
         "input_format": "domain",
