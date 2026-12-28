@@ -1904,6 +1904,464 @@
         "entries_unit": "unique_domains",
         "adapter_state": "implemented"
       }
+    },
+    {
+      "id": "hagezi-native-amazon",
+      "format": "adblock",
+      "pack": "native-trackers",
+      "primary_category": "Marketing & Tracking",
+      "estimated_rules": null,
+      "labels": [
+        "tracker:native",
+        "tracker:amazon"
+      ],
+      "url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.amazon.txt",
+      "category": "Marketing & Tracking",
+      "purpose_short": "Native tracker: Amazon (Devices, Shopping, Video)",
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "source_topic": "Marketing & Tracking",
+      "category_id": "marketing_tracking",
+      "mapping_status": "canonical",
+      "normalization": {
+        "adapter": "dns_feed_v1",
+        "input_format": "adblock",
+        "structure": "Adblock rules",
+        "useful_fields": [
+          "domain"
+        ],
+        "ignored_fields": [
+          "comments"
+        ],
+        "output_format": "normalized_domain_index",
+        "entries_unit": "unique_domains",
+        "adapter_state": "implemented"
+      }
+    },
+    {
+      "id": "hagezi-native-huawei",
+      "format": "adblock",
+      "pack": "native-trackers",
+      "primary_category": "Marketing & Tracking",
+      "estimated_rules": null,
+      "labels": [
+        "tracker:native",
+        "tracker:huawei"
+      ],
+      "url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.huawei.txt",
+      "category": "Marketing & Tracking",
+      "purpose_short": "Native tracker: Huawei (Devices)",
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "source_topic": "Marketing & Tracking",
+      "category_id": "marketing_tracking",
+      "mapping_status": "canonical",
+      "normalization": {
+        "adapter": "dns_feed_v1",
+        "input_format": "adblock",
+        "structure": "Adblock rules",
+        "useful_fields": [
+          "domain"
+        ],
+        "ignored_fields": [
+          "comments"
+        ],
+        "output_format": "normalized_domain_index",
+        "entries_unit": "unique_domains",
+        "adapter_state": "implemented"
+      }
+    },
+    {
+      "id": "hagezi-native-samsung",
+      "format": "adblock",
+      "pack": "native-trackers",
+      "primary_category": "Marketing & Tracking",
+      "estimated_rules": null,
+      "labels": [
+        "tracker:native",
+        "tracker:samsung"
+      ],
+      "url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.samsung.txt",
+      "category": "Marketing & Tracking",
+      "purpose_short": "Native tracker: Samsung",
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "source_topic": "Marketing & Tracking",
+      "category_id": "marketing_tracking",
+      "mapping_status": "canonical",
+      "normalization": {
+        "adapter": "dns_feed_v1",
+        "input_format": "adblock",
+        "structure": "Adblock rules",
+        "useful_fields": [
+          "domain"
+        ],
+        "ignored_fields": [
+          "comments"
+        ],
+        "output_format": "normalized_domain_index",
+        "entries_unit": "unique_domains",
+        "adapter_state": "implemented"
+      }
+    },
+    {
+      "id": "hagezi-native-tiktok",
+      "format": "adblock",
+      "pack": "native-trackers",
+      "primary_category": "Marketing & Tracking",
+      "estimated_rules": null,
+      "labels": [
+        "tracker:native",
+        "tracker:tiktok"
+      ],
+      "url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.tiktok.txt",
+      "category": "Marketing & Tracking",
+      "purpose_short": "Native tracker: TikTok (Fingerprinting)",
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "source_topic": "Marketing & Tracking",
+      "category_id": "marketing_tracking",
+      "mapping_status": "canonical",
+      "normalization": {
+        "adapter": "dns_feed_v1",
+        "input_format": "adblock",
+        "structure": "Adblock rules",
+        "useful_fields": [
+          "domain"
+        ],
+        "ignored_fields": [
+          "comments"
+        ],
+        "output_format": "normalized_domain_index",
+        "entries_unit": "unique_domains",
+        "adapter_state": "implemented"
+      }
+    },
+    {
+      "id": "hagezi-native-tiktok-extended",
+      "format": "adblock",
+      "pack": "native-trackers",
+      "primary_category": "Marketing & Tracking",
+      "estimated_rules": null,
+      "labels": [
+        "tracker:native",
+        "tracker:tiktok"
+      ],
+      "url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.tiktok.extended.txt",
+      "category": "Marketing & Tracking",
+      "purpose_short": "Native tracker: TikTok (Fingerprinting) Aggressive",
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "source_topic": "Marketing & Tracking",
+      "category_id": "marketing_tracking",
+      "mapping_status": "canonical",
+      "normalization": {
+        "adapter": "dns_feed_v1",
+        "input_format": "adblock",
+        "structure": "Adblock rules",
+        "useful_fields": [
+          "domain"
+        ],
+        "ignored_fields": [
+          "comments"
+        ],
+        "output_format": "normalized_domain_index",
+        "entries_unit": "unique_domains",
+        "adapter_state": "implemented"
+      }
+    },
+    {
+      "id": "hagezi-native-lgwebos",
+      "format": "adblock",
+      "pack": "native-trackers",
+      "primary_category": "Marketing & Tracking",
+      "estimated_rules": null,
+      "labels": [
+        "tracker:native",
+        "tracker:lgwebos"
+      ],
+      "url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.lgwebos.txt",
+      "category": "Marketing & Tracking",
+      "purpose_short": "Native tracker: LG webOS",
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "source_topic": "Marketing & Tracking",
+      "category_id": "marketing_tracking",
+      "mapping_status": "canonical",
+      "normalization": {
+        "adapter": "dns_feed_v1",
+        "input_format": "adblock",
+        "structure": "Adblock rules",
+        "useful_fields": [
+          "domain"
+        ],
+        "ignored_fields": [
+          "comments"
+        ],
+        "output_format": "normalized_domain_index",
+        "entries_unit": "unique_domains",
+        "adapter_state": "implemented"
+      }
+    },
+    {
+      "id": "hagezi-native-roku",
+      "format": "adblock",
+      "pack": "native-trackers",
+      "primary_category": "Marketing & Tracking",
+      "estimated_rules": null,
+      "labels": [
+        "tracker:native",
+        "tracker:roku"
+      ],
+      "url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.roku.txt",
+      "category": "Marketing & Tracking",
+      "purpose_short": "Native tracker: Roku",
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "source_topic": "Marketing & Tracking",
+      "category_id": "marketing_tracking",
+      "mapping_status": "canonical",
+      "normalization": {
+        "adapter": "dns_feed_v1",
+        "input_format": "adblock",
+        "structure": "Adblock rules",
+        "useful_fields": [
+          "domain"
+        ],
+        "ignored_fields": [
+          "comments"
+        ],
+        "output_format": "normalized_domain_index",
+        "entries_unit": "unique_domains",
+        "adapter_state": "implemented"
+      }
+    },
+    {
+      "id": "hagezi-native-vivo",
+      "format": "adblock",
+      "pack": "native-trackers",
+      "primary_category": "Marketing & Tracking",
+      "estimated_rules": null,
+      "labels": [
+        "tracker:native",
+        "tracker:vivo"
+      ],
+      "url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.vivo.txt",
+      "category": "Marketing & Tracking",
+      "purpose_short": "Native tracker: Vivo",
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "source_topic": "Marketing & Tracking",
+      "category_id": "marketing_tracking",
+      "mapping_status": "canonical",
+      "normalization": {
+        "adapter": "dns_feed_v1",
+        "input_format": "adblock",
+        "structure": "Adblock rules",
+        "useful_fields": [
+          "domain"
+        ],
+        "ignored_fields": [
+          "comments"
+        ],
+        "output_format": "normalized_domain_index",
+        "entries_unit": "unique_domains",
+        "adapter_state": "implemented"
+      }
+    },
+    {
+      "id": "hagezi-native-oppo-realme",
+      "format": "adblock",
+      "pack": "native-trackers",
+      "primary_category": "Marketing & Tracking",
+      "estimated_rules": null,
+      "labels": [
+        "tracker:native",
+        "tracker:oppo-realme"
+      ],
+      "url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.oppo-realme.txt",
+      "category": "Marketing & Tracking",
+      "purpose_short": "Native tracker: OPPO/Realme",
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "source_topic": "Marketing & Tracking",
+      "category_id": "marketing_tracking",
+      "mapping_status": "canonical",
+      "normalization": {
+        "adapter": "dns_feed_v1",
+        "input_format": "adblock",
+        "structure": "Adblock rules",
+        "useful_fields": [
+          "domain"
+        ],
+        "ignored_fields": [
+          "comments"
+        ],
+        "output_format": "normalized_domain_index",
+        "entries_unit": "unique_domains",
+        "adapter_state": "implemented"
+      }
+    },
+    {
+      "id": "hagezi-native-xiaomi",
+      "format": "adblock",
+      "pack": "native-trackers",
+      "primary_category": "Marketing & Tracking",
+      "estimated_rules": null,
+      "labels": [
+        "tracker:native",
+        "tracker:xiaomi"
+      ],
+      "url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.xiaomi.txt",
+      "category": "Marketing & Tracking",
+      "purpose_short": "Native tracker: Xiaomi",
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "source_topic": "Marketing & Tracking",
+      "category_id": "marketing_tracking",
+      "mapping_status": "canonical",
+      "normalization": {
+        "adapter": "dns_feed_v1",
+        "input_format": "adblock",
+        "structure": "Adblock rules",
+        "useful_fields": [
+          "domain"
+        ],
+        "ignored_fields": [
+          "comments"
+        ],
+        "output_format": "normalized_domain_index",
+        "entries_unit": "unique_domains",
+        "adapter_state": "implemented"
+      }
+    },
+    {
+      "id": "urlhaus-hostfile",
+      "format": "hosts",
+      "pack": "security",
+      "primary_category": "Malware & Botnets",
+      "estimated_rules": null,
+      "labels": [
+        "security:malware",
+        "malware:distribution"
+      ],
+      "url": "https://urlhaus.abuse.ch/downloads/hostfile/",
+      "category": "Malware & Botnets",
+      "purpose_short": "Malware distribution hosts",
+      "homepage": "https://urlhaus.abuse.ch/",
+      "source_topic": "Malware Distribution",
+      "category_id": "malware_botnets",
+      "mapping_status": "canonical",
+      "provider_terms_note": "Endpoint checked 2026-12-28: HTTP 410 Gone. Since 21 Oct 2026 abuse.ch file exports need an Auth-Key; the legacy URL is no longer served. Do not ingest until an Auth-Key is provided and the API export is adapted.",
+      "normalization": {
+        "adapter": "dns_feed_v1",
+        "input_format": "hosts",
+        "structure": "Hosts-file lines: address then hostnames",
+        "useful_fields": [
+          "valid hostname tokens"
+        ],
+        "ignored_fields": [
+          "address",
+          "comments"
+        ],
+        "output_format": "normalized_domain_index",
+        "entries_unit": "unique_domains",
+        "adapter_state": "requires_new_adapter"
+      }
+    },
+    {
+      "id": "hagezi-dga7",
+      "format": "domain",
+      "pack": "security",
+      "primary_category": "Suspicious & DGA Domains",
+      "estimated_rules": 608895,
+      "labels": [
+        "security:dga",
+        "heuristic:high-entropy"
+      ],
+      "url": "https://cdn.jsdelivr.net/gh/hagezi/nrd@latest/domains/dga7.txt",
+      "category": "Suspicious & DGA Domains",
+      "purpose_short": "High-entropy newly registered domains (DGA-like)",
+      "homepage": "https://github.com/hagezi/nrd",
+      "source_topic": "DGA / Suspicious",
+      "category_id": "suspicious_dga_domains",
+      "mapping_status": "canonical",
+      "provider_terms_note": "GPL-3.0 upstream (Hagezi nrd repo). Endpoint checked 2026-12-28: HTTP 200, 608,895 domains, one per line. Heuristic high-entropy subset of NRD7, not malware proof.",
+      "normalization": {
+        "adapter": "dns_feed_v1",
+        "input_format": "domain",
+        "structure": "One domain per line",
+        "useful_fields": [
+          "domain"
+        ],
+        "ignored_fields": [
+          "comments"
+        ],
+        "output_format": "normalized_domain_index",
+        "entries_unit": "unique_domains",
+        "adapter_state": "implemented"
+      }
+    },
+    {
+      "id": "hacked-malware-websites",
+      "format": "hosts",
+      "pack": "security",
+      "primary_category": "Malware & Botnets",
+      "estimated_rules": 13822,
+      "labels": [
+        "security:malware",
+        "warning:compromised_legitimate_sites"
+      ],
+      "url": "https://raw.githubusercontent.com/mitchellkrogza/The-Big-List-of-Hacked-Malware-Web-Sites/master/hosts",
+      "category": "Malware & Botnets",
+      "purpose_short": "Legitimate websites compromised to host malware, ransomware or trojans",
+      "homepage": "https://github.com/mitchellkrogza/The-Big-List-of-Hacked-Malware-Web-Sites",
+      "source_topic": "Hacked / Malware Web Sites",
+      "category_id": "malware_botnets",
+      "mapping_status": "canonical",
+      "mapping_note": "Many entries are legitimate sites that were compromised. Whole-domain blocking can over-block; consumer policy should decide.",
+      "provider_terms_note": "Repo LICENSE.md is MIT (Mitchell Krog). Owner decision: MIT is GO for commercial use. The hosts file header mentions non-commercial use; the MIT licence is treated as governing.",
+      "normalization": {
+        "adapter": "dns_feed_v1",
+        "input_format": "hosts",
+        "structure": "Hosts-file lines: 0.0.0.0 domain (127.0.0.1 localhost lines are ignored)",
+        "useful_fields": [
+          "valid hostname tokens"
+        ],
+        "ignored_fields": [
+          "address",
+          "comments",
+          "localhost lines"
+        ],
+        "output_format": "normalized_domain_index",
+        "entries_unit": "unique_domains",
+        "adapter_state": "implemented"
+      }
+    },
+    {
+      "id": "dandelion-sprout-anti-malware",
+      "format": "adblock",
+      "pack": "security",
+      "primary_category": "Malvertising",
+      "estimated_rules": 12544,
+      "labels": [
+        "security:malvertising",
+        "security:malware"
+      ],
+      "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_12.txt",
+      "category": "Malvertising",
+      "purpose_short": "Anti-malware: redirect trains, domain parking, fraudulent extensions and tech-support scam domains",
+      "homepage": "https://github.com/DandelionSprout/adfilt",
+      "source_topic": "Malware & Malvertising",
+      "category_id": "malvertising",
+      "mapping_status": "canonical",
+      "mapping_note": "Dandelion Sprout's Anti-Malware List, DNS-compatible conversion published by AdGuard HostlistsRegistry (filter_12). Author's upstream file (DandelionSprout/adfilt) is browser-filter syntax and is not DNS-usable as published.",
+      "provider_terms_note": "Dandelicence 1.4 (permits commercial use with conditions: attribution and takedown requests, §4; 100-country availability clause, §7, if redistributed). Conversion checked 2026-12-28: HTTP 200, 12,544 ||domain^ rules. The conversion is AdGuard's, so AdGuard's terms apply too; not separately verified.",
+      "normalization": {
+        "adapter": "dns_feed_v1",
+        "input_format": "adblock",
+        "structure": "AdGuard DNS-compatible adblock: ||domain^ rules",
+        "useful_fields": [
+          "supported domain rule targets"
+        ],
+        "ignored_fields": [
+          "comments",
+          "preprocessor lines"
+        ],
+        "output_format": "normalized_domain_index",
+        "entries_unit": "unique_domains",
+        "adapter_state": "implemented"
+      }
     }
   ],
   "tls_feeds": [
@@ -3877,5 +4335,27 @@
     "source_rights": "all candidate rights and interfaces require independent review",
     "taxonomy_category_options": 87,
     "taxonomy_authority": "Pankratis packaged taxonomy.json (87 canonical IDs), not feed-topic candidate kind"
+  },
+  "packs": {
+    "native-trackers": {
+      "label": "Native trackers",
+      "description": "Blocks the native trackers built into devices, apps, services and operating systems that quietly track activity. Some of these may occasionally limit functionality. Light and Normal: baseline, only trackers that do not break functionality. Pro: blocks more than the baseline while staying out of the way. Pro++ (aggressive): blocks nearly all of them, which may cause restrictions or limit some features. Ultimate: most thorough, blocks all native trackers for maximum privacy. When combined with the standard lists you may need to unblock a specific tracker manually. One selection enables all members.",
+      "members": [
+        "hagezi-native-amazon",
+        "hagezi-native-apple",
+        "hagezi-native-huawei",
+        "hagezi-native-winoffice",
+        "hagezi-native-samsung",
+        "hagezi-native-tiktok",
+        "hagezi-native-tiktok-extended",
+        "hagezi-native-lgwebos",
+        "hagezi-native-roku",
+        "hagezi-native-vivo",
+        "hagezi-native-oppo-realme",
+        "hagezi-native-xiaomi"
+      ],
+      "source": "Hagezi dns-blocklists (native.*.txt, adblock format). Homepage: https://github.com/hagezi/dns-blocklists",
+      "license_status": "hold_gpl_and_upstream (firewall-downloaded lists; owner resolved 2026-12-25)"
+    }
   }
 }
