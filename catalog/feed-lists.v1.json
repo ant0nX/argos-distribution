@@ -2291,6 +2291,81 @@
         "entries_unit": "unique_domains",
         "adapter_state": "implemented"
       }
+    },
+    {
+      "id": "hacked-malware-websites",
+      "format": "hosts",
+      "pack": "security",
+      "primary_category": "Malware & Botnets",
+      "estimated_rules": 13822,
+      "labels": [
+        "security:malware",
+        "warning:compromised_legitimate_sites"
+      ],
+      "url": "https://raw.githubusercontent.com/mitchellkrogza/The-Big-List-of-Hacked-Malware-Web-Sites/master/hosts",
+      "category": "Malware & Botnets",
+      "purpose_short": "Legitimate websites compromised to host malware, ransomware or trojans",
+      "homepage": "https://github.com/mitchellkrogza/The-Big-List-of-Hacked-Malware-Web-Sites",
+      "source_topic": "Hacked / Malware Web Sites",
+      "category_id": "malware_botnets",
+      "mapping_status": "canonical",
+      "mapping_note": "Many entries are legitimate sites that were compromised. Whole-domain blocking can over-block; consumer policy should decide.",
+      "provider_terms_note": "Repo LICENSE.md is MIT (Mitchell Krog). The hosts file header says 'free to copy and distribute for non-commercial uses, as long as the original URL and attribution is included'. These two conflict. NOT cleared for commercial use until the owner decides.",
+      "normalization": {
+        "adapter": "dns_feed_v1",
+        "input_format": "hosts",
+        "structure": "Hosts-file lines: 0.0.0.0 domain (127.0.0.1 localhost lines are ignored)",
+        "useful_fields": [
+          "valid hostname tokens"
+        ],
+        "ignored_fields": [
+          "address",
+          "comments",
+          "localhost lines"
+        ],
+        "output_format": "normalized_domain_index",
+        "entries_unit": "unique_domains",
+        "adapter_state": "implemented"
+      }
+    },
+    {
+      "id": "dandelion-sprout-anti-malware",
+      "format": "adblock",
+      "pack": "security",
+      "primary_category": "Malvertising",
+      "estimated_rules": null,
+      "labels": [
+        "security:malvertising",
+        "security:malware",
+        "warning:needs_dns_variant"
+      ],
+      "url": "https://raw.githubusercontent.com/DandelionSprout/adfilt/master/Dandelion%20Sprout's%20Anti-Malware%20List.txt",
+      "category": "Malvertising",
+      "purpose_short": "Anti-malware: redirect trains, domain parking, fraudulent extensions and tech-support scam domains",
+      "homepage": "https://github.com/DandelionSprout/adfilt",
+      "source_topic": "Malware & Malvertising",
+      "category_id": "malvertising",
+      "mapping_status": "canonical",
+      "mapping_note": "Upstream is a browser-filter list. Most rules are path or regex rules, so it is not DNS-usable as published. A DNS-compatible conversion is required before implementation.",
+      "provider_terms_note": "Dandelicence 1.4: permits commercial use with conditions (attribution and takedown requests, §4; a 100-country availability clause, §7, if redistributed). Upstream file checked: about 14k lines, only about 10 pure ||domain^ rules. The DNS-compatible conversion (AdGuard filter_12) could not be verified from this session.",
+      "normalization": {
+        "adapter": "dns_feed_v1",
+        "input_format": "adblock",
+        "structure": "ABP/uBO syntax. Only pure ||domain^ rules are DNS-usable.",
+        "useful_fields": [
+          "supported domain rule targets"
+        ],
+        "ignored_fields": [
+          "path rules",
+          "regex rules",
+          "$doc modifiers",
+          "preprocessor lines",
+          "comments"
+        ],
+        "output_format": "normalized_domain_index",
+        "entries_unit": "unique_domains",
+        "adapter_state": "requires_new_adapter"
+      }
     }
   ],
   "tls_feeds": [
