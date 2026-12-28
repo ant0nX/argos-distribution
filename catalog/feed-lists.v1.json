@@ -2333,38 +2333,34 @@
       "format": "adblock",
       "pack": "security",
       "primary_category": "Malvertising",
-      "estimated_rules": null,
+      "estimated_rules": 12544,
       "labels": [
         "security:malvertising",
-        "security:malware",
-        "warning:needs_dns_variant"
+        "security:malware"
       ],
-      "url": "https://raw.githubusercontent.com/DandelionSprout/adfilt/master/Dandelion%20Sprout's%20Anti-Malware%20List.txt",
+      "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_12.txt",
       "category": "Malvertising",
       "purpose_short": "Anti-malware: redirect trains, domain parking, fraudulent extensions and tech-support scam domains",
       "homepage": "https://github.com/DandelionSprout/adfilt",
       "source_topic": "Malware & Malvertising",
       "category_id": "malvertising",
       "mapping_status": "canonical",
-      "mapping_note": "Upstream is a browser-filter list. Most rules are path or regex rules, so it is not DNS-usable as published. A DNS-compatible conversion is required before implementation.",
-      "provider_terms_note": "Dandelicence 1.4: permits commercial use with conditions (attribution and takedown requests, §4; a 100-country availability clause, §7, if redistributed). Upstream file checked: about 14k lines, only about 10 pure ||domain^ rules. The DNS-compatible conversion (AdGuard filter_12) could not be verified from this session.",
+      "mapping_note": "Dandelion Sprout's Anti-Malware List, DNS-compatible conversion published by AdGuard HostlistsRegistry (filter_12). Author's upstream file (DandelionSprout/adfilt) is browser-filter syntax and is not DNS-usable as published.",
+      "provider_terms_note": "Dandelicence 1.4 (permits commercial use with conditions: attribution and takedown requests, §4; 100-country availability clause, §7, if redistributed). Conversion checked 2026-12-28: HTTP 200, 12,544 ||domain^ rules. The conversion is AdGuard's, so AdGuard's terms apply too; not separately verified.",
       "normalization": {
         "adapter": "dns_feed_v1",
         "input_format": "adblock",
-        "structure": "ABP/uBO syntax. Only pure ||domain^ rules are DNS-usable.",
+        "structure": "AdGuard DNS-compatible adblock: ||domain^ rules",
         "useful_fields": [
           "supported domain rule targets"
         ],
         "ignored_fields": [
-          "path rules",
-          "regex rules",
-          "$doc modifiers",
-          "preprocessor lines",
-          "comments"
+          "comments",
+          "preprocessor lines"
         ],
         "output_format": "normalized_domain_index",
         "entries_unit": "unique_domains",
-        "adapter_state": "requires_new_adapter"
+        "adapter_state": "implemented"
       }
     }
   ],
