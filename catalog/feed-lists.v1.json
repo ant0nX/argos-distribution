@@ -64,7 +64,9 @@
         "output_format": "ipv4_ipv6_cidr",
         "entries_unit": "compiled_cidr",
         "adapter_state": "implemented"
-      }
+      },
+      "lookup": "on",
+      "about": "Spamhaus DROP: criminal networks"
     },
     {
       "id": "dshield",
@@ -96,7 +98,9 @@
         "output_format": "ipv4_ipv6_cidr",
         "entries_unit": "compiled_cidr",
         "adapter_state": "implemented"
-      }
+      },
+      "lookup": "on",
+      "about": "The top attacking networks of the day (SANS ISC)"
     },
     {
       "id": "firehol1",
@@ -126,7 +130,9 @@
         "output_format": "ipv4_ipv6_cidr",
         "entries_unit": "compiled_cidr",
         "adapter_state": "implemented"
-      }
+      },
+      "lookup": "on",
+      "about": "FireHOL level 1, high confidence"
     },
     {
       "id": "feodo",
@@ -156,7 +162,12 @@
         "output_format": "ipv4_ipv6_cidr",
         "entries_unit": "compiled_cidr",
         "adapter_state": "implemented"
-      }
+      },
+      "lookup": "on",
+      "about": "Servers that command botnets (abuse.ch)",
+      "direct": true,
+      "label": "Feodo Tracker",
+      "direct_about": "Servers that command botnets (abuse.ch, CC0). Small and precise."
     },
     {
       "id": "threat",
@@ -186,7 +197,9 @@
         "output_format": "ipv4_ipv6_cidr",
         "entries_unit": "compiled_cidr",
         "adapter_state": "implemented"
-      }
+      },
+      "lookup": "on",
+      "about": "Emerging Threats attackers"
     },
     {
       "id": "threatview",
@@ -216,7 +229,9 @@
         "output_format": "ipv4_ipv6_cidr",
         "entries_unit": "compiled_cidr",
         "adapter_state": "implemented"
-      }
+      },
+      "lookup": "on",
+      "about": "Threatview, high confidence"
     },
     {
       "id": "ipsum",
@@ -246,7 +261,12 @@
         "output_format": "ipv4_ipv6_cidr",
         "entries_unit": "compiled_cidr",
         "adapter_state": "implemented"
-      }
+      },
+      "lookup": "on",
+      "about": "On three or more blocklists",
+      "direct": true,
+      "label": "IPsum level 3",
+      "direct_about": "Addresses on three or more blocklists (public domain)."
     },
     {
       "id": "hagezi",
@@ -276,7 +296,15 @@
         "output_format": "ipv4_ipv6_cidr",
         "entries_unit": "compiled_cidr",
         "adapter_state": "implemented"
-      }
+      },
+      "lookup": "on",
+      "about": "HaGeZi threat intelligence",
+      "direct": true,
+      "label": "HaGeZi threat intelligence IPs",
+      "direct_about": "Malicious addresses (GPL-3.0).",
+      "aliases": [
+        "hagezi-ip"
+      ]
     },
     {
       "id": "urlhaus",
@@ -305,7 +333,9 @@
         "output_format": "ipv4_ipv6_cidr",
         "entries_unit": "compiled_cidr",
         "adapter_state": "legacy_token_extraction"
-      }
+      },
+      "lookup": "on",
+      "about": "Hosts of malware (abuse.ch URLhaus)"
     },
     {
       "id": "urlvir",
@@ -335,7 +365,9 @@
         "output_format": "ipv4_ipv6_cidr",
         "entries_unit": "compiled_cidr",
         "adapter_state": "implemented"
-      }
+      },
+      "lookup": "on",
+      "about": "Addresses that spread malware"
     },
     {
       "id": "webclient",
@@ -365,7 +397,9 @@
         "output_format": "ipv4_ipv6_cidr",
         "entries_unit": "compiled_cidr",
         "adapter_state": "implemented"
-      }
+      },
+      "lookup": "on",
+      "about": "Infected web servers"
     },
     {
       "id": "cinsscore",
@@ -395,7 +429,9 @@
         "output_format": "ipv4_ipv6_cidr",
         "entries_unit": "compiled_cidr",
         "adapter_state": "implemented"
-      }
+      },
+      "lookup": "off",
+      "about": "CI Army attackers"
     },
     {
       "id": "debl",
@@ -425,7 +461,9 @@
         "output_format": "ipv4_ipv6_cidr",
         "entries_unit": "compiled_cidr",
         "adapter_state": "implemented"
-      }
+      },
+      "lookup": "off",
+      "about": "Fail2ban reports"
     },
     {
       "id": "bruteforceblock",
@@ -455,7 +493,9 @@
         "output_format": "ipv4_ipv6_cidr",
         "entries_unit": "compiled_cidr",
         "adapter_state": "implemented"
-      }
+      },
+      "lookup": "off",
+      "about": "SSH brute force"
     },
     {
       "id": "firehol2",
@@ -485,7 +525,9 @@
         "output_format": "ipv4_ipv6_cidr",
         "entries_unit": "compiled_cidr",
         "adapter_state": "implemented"
-      }
+      },
+      "lookup": "off",
+      "about": "Attacks of the last 48 hours"
     },
     {
       "id": "etcompromised",
@@ -515,7 +557,9 @@
         "output_format": "ipv4_ipv6_cidr",
         "entries_unit": "compiled_cidr",
         "adapter_state": "implemented"
-      }
+      },
+      "lookup": "off",
+      "about": "Compromised servers that attack"
     },
     {
       "id": "greensnow",
@@ -545,7 +589,9 @@
         "output_format": "ipv4_ipv6_cidr",
         "entries_unit": "compiled_cidr",
         "adapter_state": "implemented"
-      }
+      },
+      "lookup": "off",
+      "about": "Scanners"
     },
     {
       "id": "turris",
@@ -575,7 +621,9 @@
         "output_format": "ipv4_ipv6_cidr",
         "entries_unit": "compiled_cidr",
         "adapter_state": "implemented"
-      }
+      },
+      "lookup": "off",
+      "about": "Attacks seen by Turris routers"
     },
     {
       "id": "binarydefense",
@@ -605,7 +653,9 @@
         "output_format": "ipv4_ipv6_cidr",
         "entries_unit": "compiled_cidr",
         "adapter_state": "implemented"
-      }
+      },
+      "lookup": "off",
+      "about": "Binary Defense ban list"
     },
     {
       "id": "ipblackhole",
@@ -635,7 +685,9 @@
         "output_format": "ipv4_ipv6_cidr",
         "entries_unit": "compiled_cidr",
         "adapter_state": "implemented"
-      }
+      },
+      "lookup": "off",
+      "about": "Daily scanning list"
     },
     {
       "id": "ipexdbl",
@@ -665,7 +717,9 @@
         "output_format": "ipv4_ipv6_cidr",
         "entries_unit": "compiled_cidr",
         "adapter_state": "implemented"
-      }
+      },
+      "lookup": "off",
+      "about": "IPEX malicious addresses"
     },
     {
       "id": "ipthreat",
@@ -695,7 +749,9 @@
         "output_format": "ipv4_ipv6_cidr",
         "entries_unit": "compiled_cidr",
         "adapter_state": "implemented"
-      }
+      },
+      "lookup": "off",
+      "about": "Botnet scanners"
     },
     {
       "id": "myip",
@@ -725,7 +781,9 @@
         "output_format": "ipv4_ipv6_cidr",
         "entries_unit": "compiled_cidr",
         "adapter_state": "implemented"
-      }
+      },
+      "lookup": "off",
+      "about": "Scrapers and bots"
     },
     {
       "id": "becyber",
@@ -755,7 +813,9 @@
         "output_format": "ipv4_ipv6_cidr",
         "entries_unit": "compiled_cidr",
         "adapter_state": "implemented"
-      }
+      },
+      "lookup": "off",
+      "about": "Data-Shield attackers"
     },
     {
       "id": "dns",
@@ -1055,7 +1115,9 @@
         "output_format": "ipv4_ipv6_cidr",
         "entries_unit": "compiled_cidr",
         "adapter_state": "implemented"
-      }
+      },
+      "lookup": "off",
+      "about": "Suspicious networks, many false alarms"
     },
     {
       "id": "firehol4",
@@ -1085,7 +1147,9 @@
         "output_format": "ipv4_ipv6_cidr",
         "entries_unit": "compiled_cidr",
         "adapter_state": "implemented"
-      }
+      },
+      "lookup": "off",
+      "about": "Aggressive guesses, many false alarms"
     },
     {
       "id": "backscatterer",
@@ -1115,7 +1179,9 @@
         "output_format": "ipv4_ipv6_cidr",
         "entries_unit": "compiled_cidr",
         "adapter_state": "implemented"
-      }
+      },
+      "lookup": "off",
+      "about": "Mail bounces"
     },
     {
       "id": "uceprotect1",
@@ -1145,7 +1211,9 @@
         "output_format": "ipv4_ipv6_cidr",
         "entries_unit": "compiled_cidr",
         "adapter_state": "implemented"
-      }
+      },
+      "lookup": "off",
+      "about": "Spam senders"
     },
     {
       "id": "uceprotect2",
@@ -1175,7 +1243,9 @@
         "output_format": "ipv4_ipv6_cidr",
         "entries_unit": "compiled_cidr",
         "adapter_state": "implemented"
-      }
+      },
+      "lookup": "off",
+      "about": "Spam networks"
     },
     {
       "id": "uceprotect3",
@@ -1205,7 +1275,9 @@
         "output_format": "ipv4_ipv6_cidr",
         "entries_unit": "compiled_cidr",
         "adapter_state": "implemented"
-      }
+      },
+      "lookup": "off",
+      "about": "Whole spam providers"
     },
     {
       "id": "c2intel",
@@ -1242,7 +1314,9 @@
         "output_format": "ipv4_ipv6_cidr",
         "entries_unit": "compiled_cidr",
         "adapter_state": "implemented"
-      }
+      },
+      "lookup": "off",
+      "about": "Command servers, recently seen"
     },
     {
       "id": "abuseipdb",
@@ -1402,7 +1476,8 @@
         "output_format": "normalized_domain_index",
         "entries_unit": "unique_domains",
         "adapter_state": "implemented"
-      }
+      },
+      "excluded": "licence"
     },
     {
       "id": "hagezi-fake",
@@ -2392,6 +2467,22 @@
       }
     }
   ],
+  "dns_profiles": {
+    "security": [
+      "hagezi-tif-medium"
+    ],
+    "standard": [
+      "hagezi-tif-medium",
+      "adguard-dns"
+    ],
+    "strict": [
+      "hagezi-tif-medium",
+      "adguard-dns",
+      "hagezi-nsfw",
+      "hagezi-gambling-mini",
+      "hagezi-doh-vpn-proxy-bypass"
+    ]
+  },
   "tls_feeds": [
     {
       "id": "sslbl_monitor",
