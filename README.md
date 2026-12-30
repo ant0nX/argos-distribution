@@ -27,4 +27,4 @@ Verify artifact integrity and applicable authenticity requirements before activa
 
 ## Attribution
 
-IP Geolocation by [DB-IP](https://db-ip.com), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Third-party feed sources remain subject to their respective licenses and terms.
+IP geolocation data (`pankratis/geo/`) is provided by [DB-IP](https://db-ip.com) under the [Creative Commons Attribution 4.0 International licence (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). The data has been converted to ARGOS's binary format (`geo4.bin.gz`, `geo6.bin.gz`). Third-party feed sources remain subject to their respective licenses and terms.
