@@ -1462,38 +1462,6 @@
       }
     },
     {
-      "id": "phishing-army",
-      "format": "domain",
-      "pack": "security",
-      "primary_category": "Phishing & Fraud",
-      "estimated_rules": 25000,
-      "labels": [
-        "security:phishing"
-      ],
-      "url": "https://phishing.army/download/phishing_army_blocklist.txt",
-      "category": "Phishing & Fraud",
-      "purpose_short": "Phishing domains",
-      "homepage": "https://phishing.army/",
-      "source_topic": "Phishing & Fraud",
-      "category_id": "phishing_fraud",
-      "mapping_status": "canonical",
-      "normalization": {
-        "adapter": "dns_feed_v1",
-        "input_format": "domain",
-        "structure": "One domain per line",
-        "useful_fields": [
-          "domain"
-        ],
-        "ignored_fields": [
-          "comments"
-        ],
-        "output_format": "normalized_domain_index",
-        "entries_unit": "unique_domains",
-        "adapter_state": "implemented"
-      },
-      "excluded": "licence"
-    },
-    {
       "id": "hagezi-fake",
       "format": "adblock",
       "pack": "security",
@@ -3353,7 +3321,7 @@
       }
     ]
   },
-  "catalog_revision": "dns-feeds-2027-01-02.5",
+  "catalog_revision": "dns-feeds-2027-01-02.6",
   "source_candidates": [
     {
       "id": "sslbl-cert-sha1",
