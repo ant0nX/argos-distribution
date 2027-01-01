@@ -102,7 +102,9 @@
         "adapter_state": "implemented"
       },
       "lookup": "on",
-      "about": "The top attacking networks of the day (SANS ISC)"
+      "about": "The top attacking networks of the day (SANS ISC)",
+      "direct": true,
+      "direct_about": "Top attacking networks (SANS ISC / DShield). Non-commercial use with attribution. Mostly inbound attackers."
     },
     {
       "id": "firehol1",
@@ -791,7 +793,9 @@
         "adapter_state": "implemented"
       },
       "lookup": "off",
-      "about": "Scrapers and bots"
+      "about": "Scrapers and bots",
+      "direct": true,
+      "direct_about": "Scrapers and bots (myip.ms). Free for personal use. Mostly inbound."
     },
     {
       "id": "becyber",
@@ -1324,7 +1328,9 @@
         "adapter_state": "implemented"
       },
       "lookup": "off",
-      "about": "Command servers, recently seen"
+      "about": "Command servers, recently seen",
+      "direct": true,
+      "direct_about": "Command servers recently seen (C2IntelFeeds). CC BY-NC-SA 4.0: non-commercial use only, with attribution."
     },
     {
       "id": "abuseipdb",
@@ -3347,7 +3353,7 @@
       }
     ]
   },
-  "catalog_revision": "dns-feeds-2027-01-02.3",
+  "catalog_revision": "dns-feeds-2027-01-02.4",
   "source_candidates": [
     {
       "id": "sslbl-cert-sha1",
