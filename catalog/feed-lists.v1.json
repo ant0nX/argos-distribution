@@ -66,7 +66,9 @@
         "adapter_state": "implemented"
       },
       "lookup": "on",
-      "about": "Spamhaus DROP: criminal networks"
+      "about": "Spamhaus DROP: criminal networks",
+      "direct": true,
+      "direct_about": "Criminal networks (Spamhaus DROP). Free for non-commercial use; commercial use needs a Spamhaus licence."
     },
     {
       "id": "dshield",
@@ -199,7 +201,9 @@
         "adapter_state": "implemented"
       },
       "lookup": "on",
-      "about": "Emerging Threats attackers"
+      "about": "Emerging Threats attackers",
+      "direct": true,
+      "direct_about": "Emerging Threats block list (Proofpoint ET Open). See the provider terms."
     },
     {
       "id": "threatview",
@@ -231,7 +235,9 @@
         "adapter_state": "implemented"
       },
       "lookup": "on",
-      "about": "Threatview, high confidence"
+      "about": "Threatview, high confidence",
+      "direct": true,
+      "direct_about": "High-confidence malicious addresses (Threatview). Free community feed; see the provider terms."
     },
     {
       "id": "ipsum",
@@ -399,7 +405,9 @@
         "adapter_state": "implemented"
       },
       "lookup": "on",
-      "about": "Infected web servers"
+      "about": "Infected web servers",
+      "direct": true,
+      "direct_about": "Addresses that endanger web clients (FireHOL). Aggregate: the terms of its sources apply."
     },
     {
       "id": "cinsscore",
@@ -3339,7 +3347,7 @@
       }
     ]
   },
-  "catalog_revision": "dns-feeds-2027-01-02.2",
+  "catalog_revision": "dns-feeds-2027-01-02.3",
   "source_candidates": [
     {
       "id": "sslbl-cert-sha1",
