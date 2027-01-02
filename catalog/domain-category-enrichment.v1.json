@@ -21,18 +21,6 @@
       "notes": "Category hints; maintenance varies by list."
     },
     {
-      "id": "existing-blocklistproject",
-      "label": "Block List Project lists",
-      "status": "existing_hint_adapter_in_site_rating_app",
-      "source_homepage": "https://blocklistproject.github.io/Lists/",
-      "source_documentation": "https://github.com/blocklistproject/Lists",
-      "source_license": "Unlicense stated by project; upstream attribution review",
-      "role": "category_or_risk_hint",
-      "data_format": "per_category_plain_domains",
-      "domain_scope": "exact_hostname_by_existing_adapter",
-      "notes": "Category evidence; aggregated upstream sources are not independent evidence."
-    },
-    {
       "id": "existing-domain-list-community",
       "label": "v2fly domain-list-community geosite categories",
       "status": "existing_hint_adapter_in_site_rating_app",
